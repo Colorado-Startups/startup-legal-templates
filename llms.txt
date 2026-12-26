@@ -2,12 +2,12 @@
 
 > Legallas is an AI-powered Hero Agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before you sign, file or rely on anything.
 
-> Open-source dual-licensed library (`@colorado-startups/startup-legal-templates`) providing verbatim non-lawyer and non-tax-adviser notices, 78 YAML-front-matter documents (CC0 1.0 original templates plus `bundled-forms.md` third-party SHA-256 pins), 118-item baseline checklist, Colorado vs Delaware entity matrix, pure IRC 83(b) / 7503 deadline calculator, and (planned) read-only MCP.
+> Open-source dual-licensed library (`@colorado-startups/startup-legal-templates`) providing verbatim non-lawyer and non-tax-adviser notices, 78 YAML-front-matter documents (CC0 1.0 original templates plus `bundled-forms.md` third-party SHA-256 pins), zero-FS template catalog (`./catalog`, 76 active CC0 templates + 10k-token chunking), 118-item baseline checklist, Colorado vs Delaware entity matrix, pure IRC 83(b) / 7503 deadline calculator, and (planned) read-only MCP.
 
 ## Core Facts
 
 - **Dual licensing**: Code is `Apache-2.0` (`LICENSE`); original templates in `templates/` are `CC0-1.0` (`templates/LICENSE`). Third-party forms (Y Combinator SAFE `CC BY-ND 4.0`, Common Paper Mutual NDA `CC BY 4.0`, Series Seed `CC0` README grant, IRS forms `17 U.S.C. 105`) are never re-licensed under CC0 and are pinned by SHA-256 in `bundled-forms.md`.
-- **Zero runtime dependencies** and **zero `node:*` imports** in `packages/notices/index.ts`.
+- **Zero runtime dependencies** and **zero `node:*` imports** across all `packages/*` modules (`./notices`, `./templates`, `./catalog`, `./checklist`, `./entity-matrix`, `./section-83b`).
 - **Verbatim notice contract**: Every exported string in `PRODUCT_NOTICES` is tested character-for-character against `docs/legal/product-notices.md`.
 - **No lawyer review**: Neither the license choice nor the notices have been reviewed by a lawyer.
 
@@ -16,6 +16,7 @@
 - `.` -> `dist/packages/index.js` / `dist/packages/index.d.ts`
 - `./notices` -> `dist/packages/notices/index.js` / `dist/packages/notices/index.d.ts`
 - `./templates` -> `dist/packages/templates/index.js` / `dist/packages/templates/index.d.ts`
+- `./catalog` -> `dist/packages/catalog/index.js` / `dist/packages/catalog/index.d.ts`
 - `./checklist` -> `dist/packages/checklist/index.js` / `dist/packages/checklist/index.d.ts`
 - `./entity-matrix` -> `dist/packages/entity-matrix/index.js` / `dist/packages/entity-matrix/index.d.ts`
 - `./section-83b` -> `dist/packages/section-83b/index.js` / `dist/packages/section-83b/index.d.ts`

@@ -2,7 +2,7 @@
 
 > Legallas is an AI-powered Hero Agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before you sign, file or rely on anything.
 
-Open-source dual-licensed library providing **verbatim non-lawyer and non-tax-adviser notices**, third-party form license pinning (`bundled-forms.md`), and upcoming CC0 1.0 startup legal templates (78 docs), 118-item baseline checklist, Colorado vs Delaware entity matrix, IRC Section 83(b) deadline calculator, and read-only MCP.
+Open-source dual-licensed library providing **verbatim non-lawyer and non-tax-adviser notices**, third-party form license pinning (`bundled-forms.md`), CC0 1.0 startup legal templates (78 docs), zero-FS template catalog and 10k-token chunker (`./catalog`), 118-item baseline checklist, Colorado vs Delaware entity matrix, IRC Section 83(b) deadline calculator, and upcoming read-only MCP.
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,7 @@ flowchart LR
 | Original legal templates | `CC0-1.0` | [`templates/LICENSE`](templates/LICENSE) | Public-domain dedication by Colorado Startups, LTD; no lawyer has reviewed this license choice |
 | Third-party public forms | Exact upstream license | [`bundled-forms.md`](bundled-forms.md) | YC SAFE (`CC BY-ND 4.0`), Common Paper MNDA (`CC BY 4.0`), Series Seed (`CC0` README grant), IRS forms (`17 U.S.C. 105`). Never re-licensed under CC0 |
 
-## What Ships Now (`SLT-1`, `SLT-2`, `SLT-3`)
+## What Ships Now (`SLT-1`, `SLT-2`, `SLT-3`, `SLT-4a`)
 
 | File / Export | Purpose |
 | --- | --- |
@@ -28,8 +28,9 @@ flowchart LR
 | `templates/` + [`bundled-forms.md`](bundled-forms.md) | 78 YAML-front-matter documents (`38` founders, `1` held-back, `21` investors, `17` raise, `1` `bundled-forms.md` inventory with `10` SHA-256 pins) |
 | [`docs/checklist/baseline.toml`](docs/checklist/baseline.toml) | Machine-readable 118-item baseline startup legal checklist |
 | `PRODUCT_NOTICES`, `THIRD_PARTY_FORM_LICENSES` | Deeply frozen verbatim notice strings and upstream license rules (`allowCc0Relicensing: false`) |
-| `validateTemplateHeader()`, `formatTemplateFooter()`, `checkBannedLookupTerms()`, `isDisallowedAssistantName()` | Header/footer validation (supports flat and path-qualified IDs), A9 banned lookup terms, and A1 assistant naming checks (`./notices`) |
+| `validateTemplateHeader()`, `formatTemplateFooter()`, `checkBannedLookupTerms()`, `isDisallowedAssistantName()` | Header/footer validation (supports flat and path-qualified IDs), A9 banned lookup terms (with conditional `"good standing"` and `"not registered"` checks), and A1 assistant naming checks (`./notices`) |
 | `parseTemplateFrontMatter()`, `validateTemplateMarkdown()` | Zero-dep YAML front matter parser and markdown validator (`./templates`) |
+| `TEMPLATES`, `TEMPLATE_TEXT`, `BUNDLED_FORMS_SUMMARY`, `searchTemplates()`, `getTemplate()`, `getTemplatePart()`, `templateParts()`, `splitText()`, `tokensOf()`, `isTemplateFile()` | Zero-FS template catalog (76 active CC0 templates, `held-back/` excluded, 10 SHA-256 pins separated), deterministic search/filter, and 10,000-token chunker (`./catalog`) |
 | `BASELINE`, `buildChecklist()`, `checklistSummary()`, `parseMatchInput()` | Pure 118-item checklist evaluator and date calculator (`./checklist`) |
 | `ENTITY_FORMS`, `ENTITY_MATRIX`, `matrixCites()`, `resolveMatrix()` | Colorado LLC vs Colorado C corp vs Delaware C corp comparison matrix with statute citation helpers (`./entity-matrix`) |
 | `section83bDueDate()`, `calculateSection83bDeadline()`, `effective83bDue()` | Pure IRC Section 83(b) / 7503 30-day postmark deadline calculator with historical holidays, service-center `extraHolidays`, and mandatory tax-law disclosure (`./section-83b`) |
@@ -64,12 +65,15 @@ const footer = formatTemplateFooter("colorado-llc-articles", "v1.0", "2026-11-02
 | `SLT-1` | Dual Apache-2.0/CC0 licensing, verbatim non-lawyer notices, `llms.txt`, and CI | Done |
 | `SLT-2` | Extract 78 CC0 legal templates, 118-item baseline checklist, and CO/DE entity matrix | Done |
 | `SLT-3` | Extract pure IRC Section 83(b) / 7503 30-day deadline calculator package | Done |
-| `SLT-4` | Ship read-only Startup Legal Templates MCP server (`/mcp` + `server.json`) | Todo |
+| `SLT-4a` | Build zero-FS template catalog, search, and 10k-token chunking package (`./catalog`) | Done |
+| `SLT-4b` | Build pure read-only MCP core, stdio server, and contract tests | Todo |
+| `SLT-4c` | Deploy zero-storage Streamable HTTP `/mcp` Worker and Official MCP Registry (`server.json`) | Todo |
 | `SLT-5` | Pin `startup-legal-templates` in `Legallas` via `product.lock` | Todo |
 
 ## Local Checks
 
 ```bash
+node tools/generate-catalog.mjs --check
 npm run check:dashes
 npm run typecheck
 npm run build
