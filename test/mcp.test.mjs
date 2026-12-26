@@ -261,6 +261,11 @@ test("search_templates filters cleanly, excludes held-back, and includes verbati
   const badPath = callTool("search_templates", { path: "not-a-path" });
   assert.equal(badPath.isError, true);
   assert.deepEqual(validateMcpCopy(badPath.structuredContent.error), []);
+
+  const unknownKey = callTool("search_templates", { limti: 2 });
+  assert.equal(unknownKey.isError, true);
+  assert.match(unknownKey.structuredContent.error, /limti/);
+  assert.deepEqual(validateMcpCopy(unknownKey.structuredContent.error), []);
 });
 
 test("get_template paginates with maxTokens, attaches notices, and rejects held-back/traversal", () => {
@@ -317,6 +322,10 @@ test("get_template paginates with maxTokens, attaches notices, and rejects held-
   }
   assert.equal(callTool("get_template", { id: "raise/safe", part: 0 }).isError, true);
   assert.equal(callTool("get_template", { id: "raise/safe", maxTokens: 100 }).isError, true);
+  const unknownGetKey = callTool("get_template", { id: "raise/safe", prt: 1 });
+  assert.equal(unknownGetKey.isError, true);
+  assert.match(unknownGetKey.structuredContent.error, /prt/);
+  assert.deepEqual(validateMcpCopy(unknownGetKey.structuredContent.error), []);
 });
 
 test("evaluate_checklist stays compact by default, paginates items, and guards invalid today (issue #13)", () => {
@@ -379,6 +388,17 @@ test("evaluate_checklist stays compact by default, paginates items, and guards i
     callTool("evaluate_checklist", { matches: [{ itemId: "no.such-item" }] }).isError,
     true,
   );
+  const unknownEvalKey = callTool("evaluate_checklist", { entityTyp: "colorado-llc" });
+  assert.equal(unknownEvalKey.isError, true);
+  assert.match(unknownEvalKey.structuredContent.error, /entityTyp/);
+  assert.deepEqual(validateMcpCopy(unknownEvalKey.structuredContent.error), []);
+
+  const unknownMatchKey = callTool("evaluate_checklist", {
+    matches: [{ itemId: "formation.formation-document", docDate: "2026-06-01" }],
+  });
+  assert.equal(unknownMatchKey.isError, true);
+  assert.match(unknownMatchKey.structuredContent.error, /docDate/);
+  assert.deepEqual(validateMcpCopy(unknownMatchKey.structuredContent.error), []);
 });
 
 test("compare_entities returns 3 forms x 12 factors with tax disclosure and supports filtering", () => {
@@ -393,7 +413,7 @@ test("compare_entities returns 3 forms x 12 factors with tax disclosure and supp
   assert.ok(full.structuredContent.citations.length > 0);
 
   const subset = callTool("compare_entities", {
-    forms: ["co-llc", "de-corp", "co-llc"],
+    forms: ["co-llc", "de-corp"],
     factors: ["income-tax", "qsbs"],
   });
   assert.equal(subset.isError, undefined);
@@ -404,10 +424,21 @@ test("compare_entities returns 3 forms x 12 factors with tax disclosure and supp
   assert.equal(subset.structuredContent.factorCount, 2);
   assert.deepEqual(Object.keys(subset.structuredContent.factors[0].cells), ["co-llc", "de-corp"]);
 
+  const duplicateForms = callTool("compare_entities", { forms: ["co-llc", "de-corp", "co-llc"] });
+  assert.equal(duplicateForms.isError, true);
+  assert.equal(duplicateForms.structuredContent.taxLawDisclosure, PRODUCT_NOTICES.taxLawDisclosure);
+  assert.deepEqual(validateMcpCopy(duplicateForms.structuredContent.error), []);
+
   const badForms = callTool("compare_entities", { forms: [] });
   assert.equal(badForms.isError, true);
   assert.equal(badForms.structuredContent.taxLawDisclosure, PRODUCT_NOTICES.taxLawDisclosure);
   assert.deepEqual(validateMcpCopy(badForms.structuredContent.error), []);
+
+  const unknownCompareKey = callTool("compare_entities", { form: ["co-llc"] });
+  assert.equal(unknownCompareKey.isError, true);
+  assert.match(unknownCompareKey.structuredContent.error, /form/);
+  assert.equal(unknownCompareKey.structuredContent.taxLawDisclosure, PRODUCT_NOTICES.taxLawDisclosure);
+  assert.deepEqual(validateMcpCopy(unknownCompareKey.structuredContent.error), []);
 
   assert.equal(callTool("compare_entities", { factors: ["unknown-factor"] }).isError, true);
 });
@@ -446,6 +477,7 @@ test("calculate_83b_deadline computes IRC 7503 shifts and attaches all verbatim 
     { eventDate: "2026-02-30" },
     { eventDate: "bad" },
     { eventDate: "2027-01-15", extraHolidays: ["2027-13-01"] },
+    { eventDate: "2027-01-15", extraHoliday: ["2027-02-16"] },
   ]) {
     const res = callTool("calculate_83b_deadline", badArgs);
     assert.equal(res.isError, true, `expected error for ${JSON.stringify(badArgs)}`);

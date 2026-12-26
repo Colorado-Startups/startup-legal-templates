@@ -452,6 +452,34 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+const TOOL_ALLOWED_KEYS = new Map<string, ReadonlySet<string>>(
+  toolDefinitions.map((tool) => [
+    tool.name,
+    new Set(Object.keys((tool.inputSchema as { properties: Record<string, unknown> }).properties)),
+  ]),
+);
+
+const CHECKLIST_MATCH_ALLOWED_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(
+    (
+      toolDefinitions
+        .find((tool) => tool.name === "evaluate_checklist")!
+        .inputSchema.properties.matches.items as { properties: Record<string, unknown> }
+    ).properties,
+  ),
+);
+
+function rejectUnknownKeys(
+  obj: Record<string, unknown>,
+  allowedKeys: ReadonlySet<string>,
+  context: string,
+): string | null {
+  const unknown = Object.keys(obj).filter((key) => !allowedKeys.has(key));
+  if (unknown.length === 0) return null;
+  const label = context ? ` in ${context}` : "";
+  return `Unknown field(s)${label}: ${unknown.join(", ")}. Allowed fields: ${[...allowedKeys].join(", ")}.`;
+}
+
 function errorOutcome(
   error: string,
   headerLines: readonly string[] = [PRODUCT_NOTICES.shortLine],
@@ -521,7 +549,7 @@ function readOptionalBoundedInt(
   return { ok: true, value: raw };
 }
 
-function dedupeEnumArray<T extends string>(
+function readUniqueEnumArray<T extends string>(
   raw: unknown,
   key: string,
   allowed: readonly T[],
@@ -538,12 +566,20 @@ function dedupeEnumArray<T extends string>(
         error: `Invalid ${key} entry: ${String(item)}. Allowed values: ${allowed.join(", ")}.`,
       };
     }
+    if (seen.has(item as T)) {
+      return {
+        ok: false,
+        error: `Duplicate ${key} entry: ${item}. Entries must be unique.`,
+      };
+    }
     seen.add(item as T);
   }
   return { ok: true, value: [...seen] };
 }
 
 function handleSearchTemplates(args: Record<string, unknown> = {}): ToolCallOutcome {
+  const unknownError = rejectUnknownKeys(args, TOOL_ALLOWED_KEYS.get("search_templates")!, "");
+  if (unknownError) return errorOutcome(unknownError);
   const queryRes = readOptionalString(args, "query");
   if (!queryRes.ok) return errorOutcome(queryRes.error);
   const pathRes = readOptionalEnum(args, "path", CATALOG_PATHS);
@@ -590,6 +626,8 @@ function handleSearchTemplates(args: Record<string, unknown> = {}): ToolCallOutc
 }
 
 function handleGetTemplate(args: Record<string, unknown> = {}): ToolCallOutcome {
+  const unknownError = rejectUnknownKeys(args, TOOL_ALLOWED_KEYS.get("get_template")!, "");
+  if (unknownError) return errorOutcome(unknownError);
   const rawId = args.id;
   if (typeof rawId !== "string" || !rawId.trim()) {
     return errorOutcome("id must be a non-empty template id or relative filePath.");
@@ -661,6 +699,10 @@ function parseChecklistMatchRows(
     if (!isPlainObject(entry)) {
       return { ok: false, error: `matches[${i}] must be an object.` };
     }
+    const unknownMatchError = rejectUnknownKeys(entry, CHECKLIST_MATCH_ALLOWED_KEYS, `matches[${i}]`);
+    if (unknownMatchError) {
+      return { ok: false, error: unknownMatchError };
+    }
     const itemId = entry.itemId;
     if (typeof itemId !== "string" || !itemExists(itemId)) {
       return { ok: false, error: `matches[${i}].itemId is not a known checklist item id.` };
@@ -715,6 +757,8 @@ function parseChecklistMatchRows(
 }
 
 function handleEvaluateChecklist(args: Record<string, unknown> = {}): ToolCallOutcome {
+  const unknownError = rejectUnknownKeys(args, TOOL_ALLOWED_KEYS.get("evaluate_checklist")!, "");
+  if (unknownError) return errorOutcome(unknownError);
   const entityTypeRes = readOptionalEnum(args, "entityType", BASELINE.vocabulary.entity_types);
   if (!entityTypeRes.ok) return errorOutcome(entityTypeRes.error);
 
@@ -834,13 +878,19 @@ function handleEvaluateChecklist(args: Record<string, unknown> = {}): ToolCallOu
 
 function handleCompareEntities(args: Record<string, unknown> = {}): ToolCallOutcome {
   const headerLines = [PRODUCT_NOTICES.shortLine, PRODUCT_NOTICES.taxLawDisclosure] as const;
-  const formsRes = dedupeEnumArray(args.forms, "forms", ENTITY_FORM_IDS);
+  const unknownError = rejectUnknownKeys(args, TOOL_ALLOWED_KEYS.get("compare_entities")!, "");
+  if (unknownError) {
+    return errorOutcome(unknownError, headerLines, {
+      taxLawDisclosure: PRODUCT_NOTICES.taxLawDisclosure,
+    });
+  }
+  const formsRes = readUniqueEnumArray(args.forms, "forms", ENTITY_FORM_IDS);
   if (!formsRes.ok) {
     return errorOutcome(formsRes.error, headerLines, {
       taxLawDisclosure: PRODUCT_NOTICES.taxLawDisclosure,
     });
   }
-  const factorsRes = dedupeEnumArray(args.factors, "factors", ENTITY_FACTOR_IDS);
+  const factorsRes = readUniqueEnumArray(args.factors, "factors", ENTITY_FACTOR_IDS);
   if (!factorsRes.ok) {
     return errorOutcome(factorsRes.error, headerLines, {
       taxLawDisclosure: PRODUCT_NOTICES.taxLawDisclosure,
@@ -892,6 +942,11 @@ function handleCalculate83bDeadline(args: Record<string, unknown> = {}): ToolCal
     taxLawDisclosure: PRODUCT_NOTICES.taxLawDisclosure,
     deadlineWarning: PRODUCT_NOTICES.deadlineWarning,
   };
+
+  const unknownError = rejectUnknownKeys(args, TOOL_ALLOWED_KEYS.get("calculate_83b_deadline")!, "");
+  if (unknownError) {
+    return errorOutcome(unknownError, headerLines, disclosureFields);
+  }
 
   const eventDate = args.eventDate;
   if (typeof eventDate !== "string" || parseIsoDayMs(eventDate) === null) {
