@@ -17,6 +17,10 @@
       "types": "./dist/packages/templates/index.d.ts",
       "default": "./dist/packages/templates/index.js"
     },
+    "./catalog": {
+      "types": "./dist/packages/catalog/index.d.ts",
+      "default": "./dist/packages/catalog/index.js"
+    },
     "./checklist": {
       "types": "./dist/packages/checklist/index.d.ts",
       "default": "./dist/packages/checklist/index.js"
@@ -50,6 +54,7 @@
     "url": "git+https://github.com/Colorado-Startups/startup-legal-templates.git"
   },
   "scripts": {
+    "generate:catalog": "node tools/generate-catalog.mjs",
     "check:dashes": "node tools/check-dashes.mjs",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
