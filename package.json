@@ -1,0 +1,45 @@
+{
+  "name": "@colorado-startups/startup-legal-templates",
+  "version": "0.1.0",
+  "description": "Free CC0 1.0 startup legal templates (78 docs planned), 118-item legal checklist, Colorado vs Delaware entity matrix, IRC 83(b) deadline calculator, and read-only MCP. Not a lawyer or law firm; Apache-2.0 code.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/packages/index.d.ts",
+      "default": "./dist/packages/index.js"
+    },
+    "./notices": {
+      "types": "./dist/packages/notices/index.d.ts",
+      "default": "./dist/packages/notices/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "templates/LICENSE",
+    "bundled-forms.md",
+    "docs/legal/product-notices.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "THREAT-MODEL.md",
+    "llms.txt"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Colorado-Startups/startup-legal-templates.git"
+  },
+  "scripts": {
+    "check:dashes": "node tools/check-dashes.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

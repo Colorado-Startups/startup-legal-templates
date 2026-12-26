@@ -1,0 +1,28 @@
+# startup-legal-templates
+
+> Legallas is an AI-powered Hero Agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before you sign, file or rely on anything.
+
+> Open-source dual-licensed library (`@colorado-startups/startup-legal-templates`) providing verbatim non-lawyer and non-tax-adviser notices, third-party form license pinning (`bundled-forms.md`), template header validators, and (planned) 78 CC0 startup legal templates, 118-item baseline checklist, CO/DE entity matrix, IRC 83(b) calculator, and read-only MCP.
+
+## Core Facts
+
+- **Dual licensing**: Code is `Apache-2.0` (`LICENSE`); original templates in `templates/` are `CC0-1.0` (`templates/LICENSE`). Third-party forms (Y Combinator SAFE `CC BY-ND 4.0`, Common Paper Mutual NDA `CC BY 4.0`, Series Seed `CC0` README grant, IRS forms `17 U.S.C. 105`) are never re-licensed under CC0 and are pinned by SHA-256 in `bundled-forms.md`.
+- **Zero runtime dependencies** and **zero `node:*` imports** in `packages/notices/index.ts`.
+- **Verbatim notice contract**: Every exported string in `PRODUCT_NOTICES` is tested character-for-character against `docs/legal/product-notices.md`.
+- **No lawyer review**: Neither the license choice nor the notices have been reviewed by a lawyer.
+
+## Exports
+
+- `.` -> `dist/packages/index.js` / `dist/packages/index.d.ts`
+- `./notices` -> `dist/packages/notices/index.js` / `dist/packages/notices/index.d.ts`
+
+## Documentation
+
+- [README.md](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/README.md)
+- [docs/legal/product-notices.md](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/docs/legal/product-notices.md)
+- [bundled-forms.md](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/bundled-forms.md)
+- [templates/LICENSE](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/templates/LICENSE)
+- [SECURITY.md](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/SECURITY.md)
+- [THREAT-MODEL.md](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/THREAT-MODEL.md)
+- [AGENTS.md](https://github.com/Colorado-Startups/startup-legal-templates/blob/main/AGENTS.md)
+- [Board #55](https://github.com/orgs/Colorado-Startups/projects/55)
