@@ -152,7 +152,7 @@ Legallas template raise/convertible-note version 1. Law checked 2026-11-02. Not 
 
 | Choice | Options | Recommendation and why | Where a lawyer should look |
 |---|---|---|---|
-| Note or SAFE | Note; SAFE | **Neither is recommended here; see the factors in the [document map](../../docs/design/document-set-and-law.md#choices-on-this-path-1), choice 5.** A note is debt with a maturity date and interest; a SAFE has neither, and the [SAFE ships unmodified](../bundled-forms.md#pinned-files) | Which instrument the round's investors expect |
+| Note or SAFE | Note; SAFE | **Neither is recommended here; see the factors in the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md#choices-on-this-path-1), choice 5.** A note is debt with a maturity date and interest; a SAFE has neither, and the [SAFE ships unmodified](../../bundled-forms.md#pinned-files) | Which instrument the round's investors expect |
 | Interest rate (2) | A rate filled in | **The company's choice; Legallas doesn't pick a rate.** Practice sources in the document map differ: one gives about 2% to 8%, another 6% to 10% historically and about 4% more recently. In Colorado a written instrument may set more than 8% but not over 45% a year ([5-12-103][t5]). Delaware caps an agreed rate at 5% over the Federal Reserve discount rate ([6 Del. C. 2301(a)][d6c23]), with no limit on a loan over $100,000 not secured by a home ([2301(c)][d6c23]), and a corporation or LLC can't raise usury as a defense ([2306][d6c23]). Section 2 adds a savings clause | A rate near any cap |
 | Discount and cap (3) | A, both; B, cap only; C, discount only | **The company's choice; Legallas doesn't pick one.** A cap protects the holder if the round prices high; a discount rewards early money if it prices low. With neither, the note converts at the round price | The cap's interaction with option pool increases in the round |
 | Fully Diluted Capitalization (1) | Excludes notes and SAFEs, as drafted; includes them | **As drafted:** the cap is measured before the notes and SAFEs convert, so each holder's share moves as more convertibles are added. Including them gives holders a fixed percentage and dilutes founders more. Say which in the term sheet | Rounds with both notes and SAFEs outstanding |
@@ -173,7 +173,7 @@ Legallas template raise/convertible-note version 1. Law checked 2026-11-02. Not 
 
 ## Sources
 
-[C.R.S. Title 5][t5], 2026 edition, read 2026-11-02. [6 Del. C. ch. 23][d6c23] and [ch. 27][d6c27], read 2026-11-02. [26 U.S.C. 1202][us1202], [1272][us1272]. eCFR as of 2026-10-29: [17 CFR 230.503][e503], [26 CFR 1.1273-1][e1273]. Practice ranges: the [document map](../../docs/design/document-set-and-law.md), choice 5.
+[C.R.S. Title 5][t5], 2026 edition, read 2026-11-02. [6 Del. C. ch. 23][d6c23] and [ch. 27][d6c27], read 2026-11-02. [26 U.S.C. 1202][us1202], [1272][us1272]. eCFR as of 2026-10-29: [17 CFR 230.503][e503], [26 CFR 1.1273-1][e1273]. Practice ranges: the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md), choice 5.
 
 [t5]: https://olls.info/crs/crs2026-title-05.pdf
 [d6c23]: https://delcode.delaware.gov/title6/c023/index.html

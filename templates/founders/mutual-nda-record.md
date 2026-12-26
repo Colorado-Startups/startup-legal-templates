@@ -34,7 +34,7 @@ fields:
 
 ## Before you use this
 
-The agreement is Common Paper's [Mutual NDA 1.0](https://commonpaper.com/standards/mutual-nda/1.0), a cover page plus standard terms, free to use and change under CC BY 4.0. Legallas ships it [unmodified and pinned by SHA-256](../bundled-forms.md#pinned-files). This record is what the company decides and keeps: which blanks it filled, what it changed, and whether the signed copy is on file. Keep Common Paper's attribution line on the agreement.
+The agreement is Common Paper's [Mutual NDA 1.0](https://commonpaper.com/standards/mutual-nda/1.0), a cover page plus standard terms, free to use and change under CC BY 4.0. Legallas ships it [unmodified and pinned by SHA-256](../../bundled-forms.md#pinned-files). This record is what the company decides and keeps: which blanks it filled, what it changed, and whether the signed copy is on file. Keep Common Paper's attribution line on the agreement.
 
 | Cover page blank | What to decide |
 |---|---|
@@ -113,4 +113,4 @@ Legallas template founders/mutual-nda-record version 1. Law checked 2026-11-13. 
 
 | Source | Read |
 |---|---|
-| Common Paper Mutual NDA cover page, [pinned](../bundled-forms.md#pinned-files) | SHA-256 matched on 2026-11-13; its blanks were read that day |
+| Common Paper Mutual NDA cover page, [pinned](../../bundled-forms.md#pinned-files) | SHA-256 matched on 2026-11-13; its blanks were read that day |

@@ -110,7 +110,7 @@ Legallas template raise/bad-actor-questionnaire version 1. Law checked 2026-11-0
 
 ## What couldn't be checked
 
-- **Colorado's crowdfunding exemption** also excludes bad actors, per the [document map](../../docs/design/document-set-and-law.md). It wasn't reread here, because this questionnaire is written for Rule 506.
+- **Colorado's crowdfunding exemption** also excludes bad actors, per the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md). It wasn't reread here, because this questionnaire is written for Rule 506.
 - **Whether any other state adds a bad actor test** for its own exemptions. Not researched.
 
 ## Sources

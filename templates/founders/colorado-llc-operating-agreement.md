@@ -708,7 +708,7 @@ Legallas template founders/colorado-llc-operating-agreement version 1. Law check
 
 ## What couldn't be checked
 
-- **Rev. Proc. 93-27** itself couldn't be opened, as the [document map](../../docs/design/document-set-and-law.md) also records. It's known only from how Rev. Proc. 2001-43 restates it, which doesn't list the section 4.02 exceptions. Those exceptions are reported, unverified, to include disposing of the interest within two years of receiving it. If so, a purchase under Section 8.6 or a conversion under Section 15.1 within two years could take a grant outside Rev. Proc. 93-27.
+- **Rev. Proc. 93-27** itself couldn't be opened, as the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md) also records. It's known only from how Rev. Proc. 2001-43 restates it, which doesn't list the section 4.02 exceptions. Those exceptions are reported, unverified, to include disposing of the interest within two years of receiving it. If so, a purchase under Section 8.6 or a conversion under Section 15.1 within two years could take a grant outside Rev. Proc. 93-27.
 - **Whether a member can be a wage employee.** Rev. Rul. 69-184, 1969-1 C.B. 256, wasn't read directly, only as T.D. 9766 describes it. 26 U.S.C. 707(c) was read.
 - **Treating unvested capital interests** for services. Sections 6.1 and 6.9 rest on 26 U.S.C. 83 and 26 CFR 1.83-1 and 1.83-2. Federal proposals on how those rules apply to partnership interests weren't read.
 - **A buyout that leaves one owner.** Only 26 CFR 301.7701-3(f)(2) was read. How that sale is taxed wasn't researched.
@@ -717,8 +717,8 @@ Legallas template founders/colorado-llc-operating-agreement version 1. Law check
 - **Whether Units are securities** is judge-made and depends on the facts. C.R.S. 11-51-201(17) lists "investment contract", and the exemptions likely to fit are [15 U.S.C. 77d(a)(2)][us77d] and [C.R.S. 11-51-308(1)(i)][t11].
 - **Case law** beyond the short passages read for Van Schaack and Gagne wasn't reviewed. No Colorado decision was found on: voiding action for lack of notice under an operating agreement; whether removal to defeat vesting breaches good faith; or how far a court would enforce 15.2. Neither Van Schaack nor Gagne was fully read or fully cite-checked.
 - **Colorado's arbitration statute** wasn't read. A lawyer should confirm Section 17.3.
-- **The 2026 pay threshold** under 8-2-113 is $130,014 in a search excerpt of the official order, not read directly, as the [document map](../../docs/design/document-set-and-law.md) records. This template contains no covenant that depends on it.
-- **The Secretary of State's online articles form** wasn't opened. The site's terms say it's for natural persons and prohibit automated access, as the [document map](../../docs/design/document-set-and-law.md) records. Check the form by hand when filing.
+- **The 2026 pay threshold** under 8-2-113 is $130,014 in a search excerpt of the official order, not read directly, as the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md) records. This template contains no covenant that depends on it.
+- **The Secretary of State's online articles form** wasn't opened. The site's terms say it's for natural persons and prohibit automated access, as the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md) records. Check the form by hand when filing.
 
 ## Sources
 

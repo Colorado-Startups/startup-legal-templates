@@ -689,4 +689,4 @@ All statutes: title 8, chapter 1 of the Delaware Code, from Delaware Code Online
 [d8s8]: https://delcode.delaware.gov/title8/c001/sc08/index.html
 [d8s9]: https://delcode.delaware.gov/title8/c001/sc09/index.html
 [d8s10]: https://delcode.delaware.gov/title8/c001/sc10/index.html
-[map]: ../../docs/design/document-set-and-law.md
+[map]: https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md

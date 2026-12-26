@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { test } from "node:test";
 import {
   parseTemplateFrontMatter,
@@ -105,4 +105,103 @@ test("validateTemplateMarkdown rejects missing front matter and empty bodies", (
   const res = validateTemplateMarkdown(emptyBody);
   assert.equal(res.valid, false);
   assert.ok(res.errors.some((e) => e.includes("non-empty")));
+});
+
+function collectAllRepoMarkdown(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "dist") continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectAllRepoMarkdown(full, out);
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      out.push(full);
+    }
+  }
+  return out.sort();
+}
+
+function headingSlugs(markdown) {
+  const slugs = new Set();
+  const counts = new Map();
+  let inFence = false;
+  for (const line of markdown.split(/\r?\n/)) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const match = /^#{1,6}\s+(.+?)\s*$/.exec(line);
+    if (!match) continue;
+    const raw = match[1]
+      .toLowerCase()
+      .replace(/`([^`]*)`/g, "$1")
+      .replace(/[^\w\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-");
+    const count = counts.get(raw) ?? 0;
+    counts.set(raw, count + 1);
+    slugs.add(count === 0 ? raw : `${raw}-${count}`);
+  }
+  return slugs;
+}
+
+test("all relative markdown links across the repo resolve on disk and preserve valid anchors", () => {
+  const files = collectAllRepoMarkdown(ROOT);
+  const bundledFormsSlugs = headingSlugs(readFileSync(join(ROOT, "bundled-forms.md"), "utf8"));
+  const bundledFormsAbs = resolve(ROOT, "bundled-forms.md");
+  const rootPrefix = `${ROOT}${sep}`;
+  const broken = [];
+
+  for (const file of files) {
+    const rel = relative(ROOT, file);
+    const lines = readFileSync(file, "utf8").split(/\r?\n/);
+    let inFence = false;
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i] ?? "";
+      if (/^\s*```/.test(line)) {
+        inFence = !inFence;
+        continue;
+      }
+      if (inFence) continue;
+
+      if (rel.startsWith(`templates${sep}`) && rel !== `templates${sep}README.md`) {
+        if (/(?<!\.\.\/)\.\.\/bundled-forms\.md/.test(line)) {
+          broken.push(`${rel}:${i + 1}: single-parent ../bundled-forms.md link`);
+        }
+        if (line.includes("../../docs/design/document-set-and-law.md")) {
+          broken.push(`${rel}:${i + 1}: broken ../../docs/design/document-set-and-law.md link`);
+        }
+      }
+
+      const targets = [];
+      for (const m of line.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+        targets.push(m[1]);
+      }
+      const ref = /^\s*\[[^\]]+\]:\s*(\S+)/.exec(line);
+      if (ref) targets.push(ref[1]);
+
+      for (const target of targets) {
+        if (/^(?:https?:|mailto:|#|<)/i.test(target)) continue;
+        const hashIdx = target.indexOf("#");
+        const relPath = hashIdx === -1 ? target : target.slice(0, hashIdx);
+        const anchor = hashIdx === -1 ? "" : target.slice(hashIdx + 1);
+        if (!relPath) continue;
+        const targetAbs = resolve(dirname(file), relPath);
+        if (targetAbs !== ROOT && !targetAbs.startsWith(rootPrefix)) {
+          broken.push(`${rel}:${i + 1}: link escapes repo root (${target})`);
+          continue;
+        }
+        if (!existsSync(targetAbs)) {
+          broken.push(`${rel}:${i + 1}: missing target (${target})`);
+          continue;
+        }
+        if (targetAbs === bundledFormsAbs && anchor && !bundledFormsSlugs.has(anchor)) {
+          broken.push(`${rel}:${i + 1}: missing bundled-forms.md anchor (#${anchor})`);
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(broken, []);
 });

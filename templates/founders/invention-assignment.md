@@ -214,4 +214,4 @@ keep their own papers. Colorado's trade secret statute ([7-74-102][t7]) has its 
 [us35]: https://uscode.house.gov/us/usc/t35/s261/
 [e21f17]: https://www.ecfr.gov/current/title-17/section-240.21F-17
 [stanford]: https://www.courtlistener.com/?q=%22563%20U.S.%20776%22
-[map]: ../../docs/design/document-set-and-law.md
+[map]: https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md

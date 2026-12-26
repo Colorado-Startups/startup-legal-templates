@@ -26,7 +26,7 @@ fields: []
 
 ## Before you use this
 
-Series Seed is written for a Delaware corporation, so for one it ships **unmodified**. This record is the map: which file does what, where the investor-rights and voting terms sit, and what the company does around the form. The three files are [pinned by address and SHA-256](../bundled-forms.md#pinned-files); a copy whose hash differs isn't the form recorded here. For a Colorado corporation, use [the Colorado edits](series-seed-colorado.md) instead.
+Series Seed is written for a Delaware corporation, so for one it ships **unmodified**. This record is the map: which file does what, where the investor-rights and voting terms sit, and what the company does around the form. The three files are [pinned by address and SHA-256](../../bundled-forms.md#pinned-files); a copy whose hash differs isn't the form recorded here. For a Colorado corporation, use [the Colorado edits](series-seed-colorado.md) instead.
 
 | | |
 |---|---|
@@ -34,7 +34,7 @@ Series Seed is written for a Delaware corporation, so for one it ships **unmodif
 | **Doesn't cover** | A co-sale right ([ROFR and co-sale](rofr-co-sale-agreement.md)), a management rights letter ([letter](management-rights-letter.md)), director indemnification ([agreement](director-indemnification.md)) |
 | **Approvals** | The board adopts the restated certificate and the stockholders approve it ([financing consents](financing-consents.md); [8 Del. C. 242][d242], [245][d245]); consent without a meeting follows [8 Del. C. 228][d228] |
 | **Filing** | The restated certificate goes to the Delaware Division of Corporations ([8 Del. C. 245][d245]) |
-| **Keep** | Series Seed's own disclaimer, as [bundled-forms.md](../bundled-forms.md) requires |
+| **Keep** | Series Seed's own disclaimer, as [bundled-forms.md](../../bundled-forms.md) requires |
 | **Age** | The form is from 2014. Its numbers, such as the thresholds in the charter and the counsel fee in the term sheet, are the 2014 numbers. A lawyer checks them against today's market |
 | **Not endorsed** | Neither the Series Seed author nor Fenwick & West has reviewed or endorsed this record |
 
@@ -91,7 +91,7 @@ Shown on screen beside the three files, never inside them, in the [product notic
 
 | Source | Read |
 |---|---|
-| Series Seed 3.2, [pinned](../bundled-forms.md#pinned-files) | The investment agreement's SHA-256 matched on 2026-11-13, and its section headings were read that day |
+| Series Seed 3.2, [pinned](../../bundled-forms.md#pinned-files) | The investment agreement's SHA-256 matched on 2026-11-13, and its section headings were read that day |
 | [Delaware Code Title 8][d8] | Section numbers named only; no text quoted |
 
 [d242]: https://delcode.delaware.gov/title8/c001/sc08/index.html

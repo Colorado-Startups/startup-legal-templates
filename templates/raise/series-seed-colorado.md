@@ -28,7 +28,7 @@ fields: []
 
 ## Before you use this
 
-Series Seed is written for a Delaware corporation. Its CC0 dedication lets anyone change it, so this record lists every change that fits it to a Colorado corporation. The install applies these edits to the [pinned files](../bundled-forms.md#pinned-files) and shows the result as modified from the original, with this list, as the [product notices](../../docs/legal/product-notices.md) A5 require.
+Series Seed is written for a Delaware corporation. Its CC0 dedication lets anyone change it, so this record lists every change that fits it to a Colorado corporation. The install applies these edits to the [pinned files](../../bundled-forms.md#pinned-files) and shows the result as modified from the original, with this list, as the [product notices](../../docs/legal/product-notices.md) A5 require.
 
 | | |
 |---|---|
@@ -36,7 +36,7 @@ Series Seed is written for a Delaware corporation. Its CC0 dedication lets anyon
 | **Doesn't cover** | A co-sale right, management rights letter or director indemnification agreement: see the [templates index](../README.md#path-2-startups-raise) |
 | **Approvals** | [Financing consents](financing-consents.md): the board adopts and recommends; the shareholders approve, with the common voting as its own group ([7-110-103][t7]; [7-110-104(1)(f)][t7]) |
 | **Filing** | Articles of restatement with the Colorado Secretary of State ([7-110-107(4)][t7]) |
-| **Keep** | Series Seed's own disclaimer, as [bundled-forms.md](../bundled-forms.md) requires |
+| **Keep** | Series Seed's own disclaimer, as [bundled-forms.md](../../bundled-forms.md) requires |
 | **Not endorsed** | Neither the Series Seed author nor Fenwick & West has reviewed or endorsed these edits |
 
 ```mermaid
@@ -98,7 +98,7 @@ The [source card](#source-card) lists only the **Modified** rows.
 
 ## Source card
 
-Shown on screen beside the three modified files, never inside them, in the [product notices](../../docs/legal/product-notices.md) A5 format. The other forms' cards are in [`bundled-forms.md`](../bundled-forms.md#source-cards).
+Shown on screen beside the three modified files, never inside them, in the [product notices](../../docs/legal/product-notices.md) A5 format. The other forms' cards are in [`bundled-forms.md`](../../bundled-forms.md#source-cards).
 
 > **Series Seed 3.2 for a Colorado corporation: term sheet, investment agreement, restated articles**
 > Source: Series Seed · Version 3.2, commit 3789fa0 · Retrieved 2026-11-02 · github.com/seriesseed/equity
@@ -129,6 +129,6 @@ Shown on screen beside the three modified files, never inside them, in the [prod
 | Source | Read |
 |---|---|
 | [C.R.S. Title 7][t7], 2026 edition | 2026-11-02; 7-102-102 again on 2026-11-13, for C17's par value cite |
-| Series Seed 3.2, [pinned](../bundled-forms.md#pinned-files) | 2026-11-02; the four files again on 2026-11-13: each SHA-256 matched, and every quoted phrase above was found in them |
+| Series Seed 3.2, [pinned](../../bundled-forms.md#pinned-files) | 2026-11-02; the four files again on 2026-11-13: each SHA-256 matched, and every quoted phrase above was found in them |
 
 [t7]: https://olls.info/crs/crs2026-title-07.pdf

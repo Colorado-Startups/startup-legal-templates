@@ -56,7 +56,7 @@ flowchart TD
   BN --> F
 ```
 
-Rule 506 isn't the only route: section 4(a)(2) alone, Regulation CF, Regulation A, Rule 504 and Colorado's crowdfunding and limited offering exemptions each have their own steps. The [document map](../../docs/design/document-set-and-law.md#path-2-startup-raises) compares them. This record is written for Rule 506, which most founder rounds use.
+Rule 506 isn't the only route: section 4(a)(2) alone, Regulation CF, Regulation A, Rule 504 and Colorado's crowdfunding and limited offering exemptions each have their own steps. The [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md#path-2-startup-raises) compares them. This record is written for Rule 506, which most founder rounds use.
 
 ## The record
 

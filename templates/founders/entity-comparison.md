@@ -269,7 +269,7 @@ Colorado statutes are the 2026 edition from the Office of Legislative Legal Serv
 read 2026-11-01. The Colorado and Delaware text is the primary source for every row citing it. Law firm and vendor pages are named as
 such and are opinions, not law.
 
-[map]: ../../docs/design/document-set-and-law.md
+[map]: https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md
 [t7]: https://olls.info/crs/crs2026-title-07.pdf
 [t8]: https://olls.info/crs/crs2026-title-08.pdf
 [t11]: https://olls.info/crs/crs2026-title-11.pdf
