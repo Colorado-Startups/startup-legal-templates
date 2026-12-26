@@ -211,7 +211,7 @@ export function validateTemplateHeader(header: TemplateHeaderInput): TemplateHea
   }
 
   if (typeof header.id !== "string" || !SLUG_RE.test(header.id)) {
-    errors.push("id must be a lowercase slug matching /^[a-z0-9][a-z0-9_-]{0,63}$/");
+    errors.push(`id must match ${SLUG_RE}`);
   }
   if (typeof header.title !== "string" || header.title.trim().length === 0) {
     errors.push("title must be a non-empty string");

@@ -16,10 +16,10 @@ flowchart LR
 | Surface | License | Location | Notes |
 | --- | --- | --- | --- |
 | Code, types, validators, tests, CI | `Apache-2.0` | [`LICENSE`](LICENSE), `packages/` | Zero runtime dependencies, zero `node:*` imports |
-| Original legal templates (planned `SLT-2`) | `CC0-1.0` | [`templates/LICENSE`](templates/LICENSE) | Public-domain dedication by Colorado Startups, LTD; no lawyer has reviewed this license choice |
+| Original legal templates | `CC0-1.0` | [`templates/LICENSE`](templates/LICENSE) | Public-domain dedication by Colorado Startups, LTD; no lawyer has reviewed this license choice |
 | Third-party public forms | Exact upstream license | [`bundled-forms.md`](bundled-forms.md) | YC SAFE (`CC BY-ND 4.0`), Common Paper MNDA (`CC BY 4.0`), Series Seed (`CC0` README grant), IRS forms (`17 U.S.C. 105`). Never re-licensed under CC0 |
 
-## What Ships Now (`SLT-1`, `SLT-2`)
+## What Ships Now (`SLT-1`, `SLT-2`, `SLT-3`)
 
 | File / Export | Purpose |
 | --- | --- |
@@ -32,6 +32,7 @@ flowchart LR
 | `parseTemplateFrontMatter()`, `validateTemplateMarkdown()` | Zero-dep YAML front matter parser and markdown validator (`./templates`) |
 | `BASELINE`, `buildChecklist()`, `checklistSummary()`, `parseMatchInput()` | Pure 118-item checklist evaluator and date calculator (`./checklist`) |
 | `ENTITY_FORMS`, `ENTITY_MATRIX`, `matrixCites()`, `resolveMatrix()` | Colorado LLC vs Colorado C corp vs Delaware C corp comparison matrix with statute citation helpers (`./entity-matrix`) |
+| `section83bDueDate()`, `calculateSection83bDeadline()`, `effective83bDue()` | Pure IRC Section 83(b) / 7503 30-day postmark deadline calculator with historical holidays, service-center `extraHolidays`, and mandatory tax-law disclosure (`./section-83b`) |
 
 ## Quickstart
 
@@ -62,7 +63,7 @@ const footer = formatTemplateFooter("colorado-llc-articles", "v1.0", "2026-11-02
 | --- | --- | --- |
 | `SLT-1` | Dual Apache-2.0/CC0 licensing, verbatim non-lawyer notices, `llms.txt`, and CI | Done |
 | `SLT-2` | Extract 78 CC0 legal templates, 118-item baseline checklist, and CO/DE entity matrix | Done |
-| `SLT-3` | Extract pure IRC Section 83(b) / 7503 30-day deadline calculator package | Todo |
+| `SLT-3` | Extract pure IRC Section 83(b) / 7503 30-day deadline calculator package | Done |
 | `SLT-4` | Ship read-only Startup Legal Templates MCP server (`/mcp` + `server.json`) | Todo |
 | `SLT-5` | Pin `startup-legal-templates` in `Legallas` via `product.lock` | Todo |
 

@@ -38,13 +38,21 @@ function unquoteScalar(raw: string): string {
   const trimmed = raw.trim();
   if (trimmed.length >= 2) {
     if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
-      return trimmed.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+      return trimmed.slice(1, -1).replace(/\\(["\\])/g, "$1");
     }
     if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
       return trimmed.slice(1, -1).replace(/''/g, "'");
     }
   }
   return trimmed;
+}
+
+function isEscaped(text: string, index: number): boolean {
+  let backslashes = 0;
+  for (let i = index - 1; i >= 0 && text[i] === "\\"; i -= 1) {
+    backslashes += 1;
+  }
+  return backslashes % 2 === 1;
 }
 
 function parseInlineArray(raw: string): string[] {
@@ -56,7 +64,7 @@ function parseInlineArray(raw: string): string[] {
   for (let i = 0; i < inner.length; i += 1) {
     const ch = inner[i]!;
     if (quote) {
-      if (ch === quote && inner[i - 1] !== "\\") {
+      if (ch === quote && (quote === "'" || !isEscaped(inner, i))) {
         quote = null;
       }
       current += ch;
