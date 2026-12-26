@@ -15,5 +15,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["packages/**/*.ts", "test/**/*.ts"]
+  "include": ["packages/**/*.ts", "mcp/**/*.ts", "test/**/*.ts"]
 }
