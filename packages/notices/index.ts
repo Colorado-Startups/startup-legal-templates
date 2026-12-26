@@ -141,7 +141,7 @@ export const THIRD_PARTY_FORM_LICENSES: Readonly<Record<ThirdPartyFormLicense["i
     }),
   });
 
-const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,63}(?:\/[a-z0-9][a-z0-9_-]{0,63}){0,3}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isValidIsoDate(value: string): boolean {

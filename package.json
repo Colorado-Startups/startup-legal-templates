@@ -12,11 +12,24 @@
     "./notices": {
       "types": "./dist/packages/notices/index.d.ts",
       "default": "./dist/packages/notices/index.js"
+    },
+    "./templates": {
+      "types": "./dist/packages/templates/index.d.ts",
+      "default": "./dist/packages/templates/index.js"
+    },
+    "./checklist": {
+      "types": "./dist/packages/checklist/index.d.ts",
+      "default": "./dist/packages/checklist/index.js"
+    },
+    "./entity-matrix": {
+      "types": "./dist/packages/entity-matrix/index.d.ts",
+      "default": "./dist/packages/entity-matrix/index.js"
     }
   },
   "files": [
     "dist/",
-    "templates/LICENSE",
+    "templates/",
+    "docs/checklist/baseline.toml",
     "bundled-forms.md",
     "docs/legal/product-notices.md",
     "LICENSE",
