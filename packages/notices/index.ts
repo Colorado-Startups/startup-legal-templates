@@ -172,19 +172,33 @@ const THIRD_PARTY_LICENSE_PATTERNS: Readonly<Record<ThirdPartyFormLicense["id"],
   "yc-safe": /\bCC(?:-BY-ND-|\s+BY-ND\s+)4\.0\b/i,
   "common-paper-nda": /\bCC(?:-BY-|\s+BY\s+)4\.0\b/i,
   "irs-forms": /\b17\s+U\.S\.C\.\s*(?:§\s*)?105\b/i,
-  "series-seed": /\bCC0(?:-1\.0|\s+1\.0)?\b/i,
+  "series-seed": /\bCC0(?:(?:-|\s+)1\.0)?(?![-\w.])/i,
 });
 
 const MANDATORY_NOT_CLEAR_DISCLAIMER_RE = /\bIt doesn['’]t clear anyone\./gi;
 const GOOD_STANDING_RE = /\bgood\s+standing\b/gi;
-const NOT_REGISTERED_RE = /\bnot\s+registered\b/i;
+const NOT_REGISTERED_RE = /\bnot\s+registered\b/gi;
 const QUOTED_SPAN_RE = /"([^"\n]+)"|“([^”\n]+)”/g;
-const EXPLICIT_DATE_RE =
-  /\b\d{4}-\d{2}-\d{2}\b|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}\b|\b\d{1,2}\/\d{1,2}\/\d{4}\b/i;
-const GOOD_STANDING_SOURCE_RE =
-  /\b(?:source(?:'s|’s)?\s+words|source|field|status|as\s+of|lists\s+a\s+record|reported|secretary\s+of\s+state|division\s+of\s+(?:corporations|securities)|colorado\s+sos|finra|brokercheck|sec|edgar|iapd|registry|filing)\b/i;
-const NOT_REGISTERED_SOURCE_RE =
-  /\b(?:SEC|EDGAR|FINRA|BrokerCheck|IAPD|IRS|USPTO|Secretary\s+of\s+State|Division\s+of\s+(?:Securities|Corporations)|Colorado\s+SOS|Colorado\s+Open\s+Data|Department\s+of\s+State|state\s+(?:securities\s+)?regulator|registry|database|source)\b|\b(?:in|on|from|per|according\s+to)\s+[A-Z][A-Za-z0-9&.'-]*(?:\s+[A-Z][A-Za-z0-9&.'-]*)*\b/;
+const ISO_DATE_RE = /\b(\d{4}-\d{2}-\d{2})\b/g;
+const SLASH_DATE_RE = /\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g;
+const NAMED_MONTH_DATE_RE =
+  /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2}),?\s+(\d{4})\b/gi;
+const MONTH_NUMBERS: Readonly<Record<string, number>> = Object.freeze({
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
+});
+const NAMED_LOOKUP_SOURCE_RE =
+  /\b(?:SEC(?:\s+EDGAR)?|EDGAR|FINRA(?:\s+BrokerCheck)?|BrokerCheck|IAPD|IRS|USPTO|Secretary\s+of\s+State|Division\s+of\s+(?:Securities|Corporations)|Colorado\s+(?:SOS|Open\s+Data|Secretary\s+of\s+State|Division\s+of\s+Securities)|Delaware\s+(?:Division\s+of\s+Corporations|Secretary\s+of\s+State)|Department\s+of\s+State|state\s+securities\s+regulator)\b/i;
 
 const BANNED_LOOKUP_TERM_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = Object.freeze([
   ["clean", /\bclean\b/i],
@@ -305,6 +319,60 @@ function collectQuotedSpans(text: string): Array<{ start: number; end: number; c
   return spans;
 }
 
+function hasValidExplicitDate(text: string, ctxDate: string): boolean {
+  if (ctxDate.length > 0 && isValidIsoDate(ctxDate) && text.includes(ctxDate)) {
+    return true;
+  }
+  for (const match of text.matchAll(ISO_DATE_RE)) {
+    const candidate = match[1];
+    if (candidate && isValidIsoDate(candidate)) return true;
+  }
+  for (const match of text.matchAll(SLASH_DATE_RE)) {
+    const month = (match[1] ?? "").padStart(2, "0");
+    const day = (match[2] ?? "").padStart(2, "0");
+    const year = match[3] ?? "";
+    if (isValidIsoDate(`${year}-${month}-${day}`)) return true;
+  }
+  for (const match of text.matchAll(NAMED_MONTH_DATE_RE)) {
+    const key = (match[1] ?? "").slice(0, 3).toLowerCase();
+    const monthNum = MONTH_NUMBERS[key];
+    if (!monthNum) continue;
+    const month = String(monthNum).padStart(2, "0");
+    const day = (match[2] ?? "").padStart(2, "0");
+    const year = match[3] ?? "";
+    if (isValidIsoDate(`${year}-${month}-${day}`)) return true;
+  }
+  return false;
+}
+
+function splitClausesOutsideQuotes(
+  text: string,
+  quotedSpans: readonly { start: number; end: number }[],
+): Array<{ start: number; end: number; text: string }> {
+  const clauses: Array<{ start: number; end: number; text: string }> = [];
+  const inQuote = (idx: number) => quotedSpans.some((span) => idx >= span.start && idx < span.end);
+  let start = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === "\n") {
+      clauses.push({ start, end: i, text: text.slice(start, i) });
+      start = i + 1;
+      continue;
+    }
+    if ((ch === "." || ch === "!" || ch === "?" || ch === ";") && !inQuote(i)) {
+      const next = text[i + 1];
+      if (next === undefined || /\s/.test(next)) {
+        clauses.push({ start, end: i + 1, text: text.slice(start, i + 1) });
+        start = i + 1;
+      }
+    }
+  }
+  if (start < text.length) {
+    clauses.push({ start, end: text.length, text: text.slice(start) });
+  }
+  return clauses;
+}
+
 /**
  * Returns any A9 banned judgmental terms found in lookup output text.
  * Exempts only the exact mandatory A9 disclaimer "It doesn't clear anyone."
@@ -324,15 +392,16 @@ export function checkBannedLookupTerms(text: string, context?: LookupTermCheckCo
   }
 
   const quotedSpans = collectQuotedSpans(sanitized);
+  const ctxDate = context?.date?.trim() ?? "";
+  const ctxSource = context?.source?.trim() ?? "";
+  const ctxSpelling = context?.spelling?.trim() ?? "";
 
   const goodStandingMatches = [...sanitized.matchAll(GOOD_STANDING_RE)];
   if (goodStandingMatches.length > 0) {
-    const ctxDate = context?.date?.trim() ?? "";
-    const ctxSource = context?.source?.trim() ?? "";
-    const hasDate = (ctxDate.length > 0 && text.includes(ctxDate)) || EXPLICIT_DATE_RE.test(text);
+    const hasDate = hasValidExplicitDate(text, ctxDate);
     const hasSource =
-      (ctxSource.length > 0 && text.toLowerCase().includes(ctxSource.toLowerCase())) ||
-      GOOD_STANDING_SOURCE_RE.test(sanitized);
+      (ctxSource.length > 0 && sanitizedLower.includes(ctxSource.toLowerCase())) ||
+      NAMED_LOOKUP_SOURCE_RE.test(sanitized);
     const allQuoted = goodStandingMatches.every((match) => {
       const start = match.index;
       const end = start + match[0].length;
@@ -343,21 +412,30 @@ export function checkBannedLookupTerms(text: string, context?: LookupTermCheckCo
     }
   }
 
-  if (NOT_REGISTERED_RE.test(sanitized)) {
-    const ctxSource = context?.source?.trim() ?? "";
-    const ctxSpelling = context?.spelling?.trim() ?? "";
-    const validFromContext =
-      ctxSource.length > 0 &&
-      ctxSpelling.length > 0 &&
-      ctxSpelling.toLowerCase() !== "not registered" &&
-      sanitizedLower.includes(ctxSource.toLowerCase()) &&
-      sanitizedLower.includes(ctxSpelling.toLowerCase());
-    const hasQuotedSpelling = quotedSpans.some((span) => {
-      const trimmed = span.content.trim();
-      return trimmed.length >= 2 && trimmed.length <= 120 && trimmed.toLowerCase() !== "not registered";
+  const notRegisteredMatches = [...sanitized.matchAll(NOT_REGISTERED_RE)];
+  if (notRegisteredMatches.length > 0) {
+    const clauses = splitClausesOutsideQuotes(sanitized, quotedSpans);
+    const allQualified = notRegisteredMatches.every((match) => {
+      const start = match.index;
+      const clause = clauses.find((c) => start >= c.start && start < c.end);
+      if (!clause) return false;
+      const clauseLower = clause.text.toLowerCase();
+      const clauseSpans = quotedSpans.filter((s) => s.start >= clause.start && s.end <= clause.end);
+
+      const hasNamedSource =
+        (ctxSource.length > 0 && clauseLower.includes(ctxSource.toLowerCase())) ||
+        NAMED_LOOKUP_SOURCE_RE.test(clause.text);
+      const validContextSpelling =
+        ctxSpelling.length > 0 &&
+        ctxSpelling.toLowerCase() !== "not registered" &&
+        clauseLower.includes(ctxSpelling.toLowerCase());
+      const hasQuotedSpelling = clauseSpans.some((span) => {
+        const trimmed = span.content.trim();
+        return trimmed.length >= 2 && trimmed.length <= 120 && trimmed.toLowerCase() !== "not registered";
+      });
+      return hasNamedSource && (validContextSpelling || hasQuotedSpelling);
     });
-    const validFromText = NOT_REGISTERED_SOURCE_RE.test(sanitized) && hasQuotedSpelling;
-    if (!validFromContext && !validFromText) {
+    if (!allQualified) {
       found.push("not registered");
     }
   }

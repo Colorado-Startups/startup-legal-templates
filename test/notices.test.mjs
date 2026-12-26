@@ -213,6 +213,8 @@ test("validateTemplateHeader enforces exact upstream licenses for every known th
     ["irs-forms", "MIT"],
     ["irs-forms", "CC0-1.0"],
     ["series-seed", "CC0-1.0"],
+    ["series-seed", "CC0-2.0 (Series Seed)"],
+    ["series-seed", "CC0-1.1 (Series Seed)"],
     ["series-seed", "MIT (Series Seed)"],
   ];
   for (const [thirdPartyFormId, licence] of rejected) {
@@ -265,6 +267,14 @@ test("checkBannedLookupTerms and isDisallowedAssistantName catch prohibited term
     ["good standing"],
   );
   assert.deepEqual(
+    checkBannedLookupTerms('"Good standing" as of 2026-11-02.'),
+    ["good standing"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms('Colorado Secretary of State "Good Standing" on 2026-99-99.'),
+    ["good standing"],
+  );
+  assert.deepEqual(
     checkBannedLookupTerms("Colorado SOS shows good standing as of 2026-11-02."),
     ["good standing"],
   );
@@ -292,6 +302,20 @@ test("checkBannedLookupTerms and isDisallowedAssistantName catch prohibited term
   );
   assert.deepEqual(
     checkBannedLookupTerms('"Harbor Labs LLC" is not registered.'),
+    ["not registered"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms('The source says "Harbor Labs LLC" is not registered.'),
+    ["not registered"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms('In Delaware, "Harbor Labs LLC" is not registered.'),
+    ["not registered"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms(
+      'SEC EDGAR showed not registered for spelling "Harbor Labs LLC". The founder is not registered.',
+    ),
     ["not registered"],
   );
   assert.deepEqual(
