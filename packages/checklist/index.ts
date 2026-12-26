@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The company checklist (docs/checklist/baseline.toml) as one company sees it: each item's status, what's missing, and
-// which dates follow from its own facts. Pure, so the page and the pack share one answer. Off unless the room sets
-// CHECKLIST_ENABLED to "1"; with it off the room serves no route and touches no table (migration 0016).
+// which dates follow from its own facts. Pure and storage-free; callers pass match rows, not-applicable rows, and company facts.
 //
 // - A status never says a company needs something. `missing` means companies commonly have this by the stage this one has
 //   reached, and nothing in the room is matched to it.
@@ -34,7 +33,7 @@ const ONGOING = 'ongoing';
 const DEFAULT_DATE_LABEL = 'Date on the document';
 const FILED_LABEL = 'Date filed';
 
-/** A match joined to its document (checklist-store.ts). */
+/** A match row joined to its document metadata, supplied by the caller. */
 export interface MatchRow {
   id: string;
   item_id: string;
@@ -57,7 +56,7 @@ export interface NotApplicableRow {
   decided_by: string;
 }
 
-/** The company's own facts, from the room's settings (worker/company-settings.ts). Null when unset, or not one the list can use. */
+/** The company's own facts, supplied by the caller. Null when unset, or not one the list can use. */
 export interface CompanyFacts {
   entityType: string | null;
   formationDate: string | null;

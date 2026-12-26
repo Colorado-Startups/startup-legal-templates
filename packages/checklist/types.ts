@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The shape of the baseline company checklist (docs/checklist/baseline.toml). scripts/checklist/baseline.ts reads the
-// file into this shape, and worker/checklist-baseline.ts is the generated copy the room serves.
+// The shape of the baseline company checklist (docs/checklist/baseline.toml).
+// `packages/checklist/baseline.ts` holds the typed TypeScript copy exported by `./checklist`.
 
 export interface ChecklistSource {
   title: string;

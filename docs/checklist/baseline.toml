@@ -2,8 +2,8 @@
 #
 # You aren't receiving legal advice from a licensed lawyer. No lawyer has reviewed this list.
 #
-# One [[item]] per document or agreement startups commonly keep. README.md in this folder and web/worker/checklist-baseline.ts
-# are generated from this file: run `npm run checklist` in web/ after any change, and a test fails if you don't. Field meanings are in [fields] below; allowed values are in [vocabulary]. An item's text reaches founders as the
+# One [[item]] per document or agreement startups commonly keep. `packages/checklist/baseline.ts` holds the typed
+# TypeScript copy exported by `./checklist`. Field meanings are in [fields] below; allowed values are in [vocabulary]. An item's text reaches founders as the
 # product's own words, so it follows docs/legal/product-notices.md, A1.
 
 schema_version = 1

@@ -56,18 +56,18 @@ flowchart LR
   B -->|No| D["Don't ship.<br/>Recheck the source"]
 ```
 
-**What each covers.** The SAFEs and side letter are written for a corporation of any state; the company fills in its state. Their company statements speak of a "certificate of incorporation", Delaware's word, where a Colorado corporation has articles, which a lawyer should note. A Colorado LLC can't use them as written. Series Seed covers a priced round for a Delaware corporation in three documents: its investment agreement also carries information rights, a participation right, transfer limits, a drag-along, board voting terms and a company right of first refusal on common stock that the company assigns to major purchasers (section 4.3). It has no co-sale right, management rights letter or director indemnification agreement. For a Colorado corporation, `templates/raise/series-seed-colorado.md` (planned for `SLT-2`) lists the edits that fit it, which CC0 allows.
+**What each covers.** The SAFEs and side letter are written for a corporation of any state; the company fills in its state. Their company statements speak of a "certificate of incorporation", Delaware's word, where a Colorado corporation has articles, which a lawyer should note. A Colorado LLC can't use them as written. Series Seed covers a priced round for a Delaware corporation in three documents: its investment agreement also carries information rights, a participation right, transfer limits, a drag-along, board voting terms and a company right of first refusal on common stock that the company assigns to major purchasers (section 4.3). It has no co-sale right, management rights letter or director indemnification agreement. For a Colorado corporation, `templates/raise/series-seed-colorado.md` lists the edits that fit it, which CC0 allows.
 
 ## Source cards
 
-The product shows a source card beside each form, never inside it, in the [product notices](docs/legal/product-notices.md) A5 format. These are each card's values. "Not by Legallas" uses A5's line for a form whose law Legallas hasn't checked. A card's licence line is the form's row under [May ship](#may-ship), and it says the publisher hasn't endorsed Legallas. Original template cards come from each template's front matter (planned for `SLT-2`).
+The product shows a source card beside each form, never inside it, in the [product notices](docs/legal/product-notices.md) A5 format. These are each card's values. "Not by Legallas" uses A5's line for a form whose law Legallas hasn't checked. A card's licence line is the form's row under [May ship](#may-ship), and it says the publisher hasn't endorsed Legallas. Original template cards come from each template's front matter.
 
 | Form | Published by | Version | Retrieved | Written for | Law checked by Legallas | Shown as |
 |---|---|---|---|---|---|---|
 | SAFE: valuation cap, discount, most favored nation | Y Combinator | 1.2, 1.2, 1.3 | 2026-11-02 | Corporations, any state | Not by Legallas | Unmodified: blanks and brackets filled in only |
 | Pro rata side letter | Y Combinator | 1.0 | 2026-11-02 | Corporations, any state | Not by Legallas | Unmodified: blanks and brackets filled in only |
 | Series Seed, Delaware corporation | Series Seed | 3.2, commit `3789fa0` | 2026-11-02 | Delaware corporation | Not by Legallas. Written in 2014 | Unmodified |
-| Series Seed, Colorado corporation | Series Seed, with Legallas's edits | 3.2, commit `3789fa0`; edits version 1 | 2026-11-02 | Colorado corporation | 2026-11-02, the edits | **Modified**: the 15 edits marked so, beside Series Seed's words, in `templates/raise/series-seed-colorado.md` (planned for `SLT-2`) |
+| Series Seed, Colorado corporation | Series Seed, with Legallas's edits | 3.2, commit `3789fa0`; edits version 1 | 2026-11-02 | Colorado corporation | 2026-11-02, the edits | **Modified**: the 15 edits marked so, beside Series Seed's words, in `templates/raise/series-seed-colorado.md` |
 | Mutual NDA | Common Paper | 1.0, commit `2a3068b` | 2026-11-02 | Any state | Not by Legallas | Unmodified |
 | SS-4, 15620, 8832, 2553 | IRS | The revision posted on irs.gov | At each release | Federal filers | Not by Legallas | The IRS's own PDF, unaltered |
 
@@ -115,7 +115,7 @@ The same page says that federal law prohibits using the Treasury's or IRS's symb
 | **Cooley GO forms** | Its [terms][cgterms] bar redistribution and AI use | Doesn't read or adapt them. Links only if its terms allow it |
 | **Orrick, Goodwin and other law firm forms** | Site terms bar copying | Same |
 | **Colorado Secretary of State forms** | Online flow only, and its [terms][coterms] bar robots and reproduction without permission | The product prepares the field values, and a person files |
-| **Delaware Division of Corporations forms** | No licence. It calls them templates and says you may draft your own | Original certificate in `templates/founders/delaware-corporation-certificate.md` (planned for `SLT-2`) |
+| **Delaware Division of Corporations forms** | No licence. It calls them templates and says you may draft your own | Original certificate in `templates/founders/delaware-corporation-certificate.md` |
 | **Y Combinator SAFE, changed** | Not allowed for public sharing without asking | Fill in only; put added terms in a side letter |
 | **oneNDA** | CC BY-ND, so unmodified only. Not needed with Common Paper | Not included |
 
