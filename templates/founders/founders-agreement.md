@@ -366,4 +366,4 @@ Legallas template founders/founders-agreement version 1. Law checked 2026-11-01.
 [e21f17]: https://www.ecfr.gov/current/title-17/section-240.21F-17
 [polk]: https://www.courtlistener.com/?q=%225%20P.3d%20402%22
 [vanschaack]: https://www.courtlistener.com/?q=%22867%20P.2d%20892%22
-[map]: ../../docs/design/document-set-and-law.md
+[map]: https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md

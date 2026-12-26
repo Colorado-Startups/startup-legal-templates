@@ -32,7 +32,7 @@ fields:
 
 ## Before you use this
 
-For a Colorado LLC that takes investors without becoming a corporation. Some venture funds can't hold LLC units (see choice 5 in the [document map](../../docs/design/document-set-and-law.md#choices-on-this-path-1)), and units of an LLC taxed as a partnership aren't stock in a C corporation, so they can't be qualified small business stock ([26 U.S.C. 1202(c)(1)][us1202]); see [conversion](conversion-to-delaware.md) for the other route.
+For a Colorado LLC that takes investors without becoming a corporation. Some venture funds can't hold LLC units (see choice 5 in the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md#choices-on-this-path-1)), and units of an LLC taxed as a partnership aren't stock in a C corporation, so they can't be qualified small business stock ([26 U.S.C. 1202(c)(1)][us1202]); see [conversion](conversion-to-delaware.md) for the other route.
 
 | | |
 |---|---|
@@ -101,7 +101,7 @@ Legallas template raise/llc-investor-admission version 1. Law checked 2026-11-02
 
 | Choice | Options | Recommendation and why | Where a lawyer should look |
 |---|---|---|---|
-| Stay an LLC or convert | Admit investors here; [convert to a Delaware corporation](conversion-to-delaware.md) first | **Neither is recommended here.** Staying an LLC keeps pass-through tax; converting gives a corporation and starts the qualified small business stock clock ([1202(c)(1), (i)(1)(A)][us1202]). See choice 5 in the [document map](../../docs/design/document-set-and-law.md#choices-on-this-path-1) | The investors' own limits on holding LLC units |
+| Stay an LLC or convert | Admit investors here; [convert to a Delaware corporation](conversion-to-delaware.md) first | **Neither is recommended here.** Staying an LLC keeps pass-through tax; converting gives a corporation and starts the qualified small business stock clock ([1202(c)(1), (i)(1)(A)][us1202]). See choice 5 in the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md#choices-on-this-path-1) | The investors' own limits on holding LLC units |
 | Order of distributions (2(a)) | A, investors' contributions back first; B, same order as other Capital Units | **B unless investors ask.** Section 13.4 already returns every Capital Unit's contribution before profits are shared, so investors get their money back alongside the founders' under B. A moves investors ahead of the founders' contributions, which changes the founders' share and so needs each holder's consent under Section 3.4; Section 15.3 also requires any investor preference to be approved under Sections 3.3 and 3.4 | Allocations under Section 13.3, Profits Interest thresholds and tax distributions |
 | Manager seats (2(c)) | A, seats; B, none | **B unless investors ask.** A works only if the Company has Managers under Section 3.1, and adding seats is a Protected Matter (Section 3.3) | Founder seats and vetoes under Sections 3.1 and 3.2 |
 | Revaluation (4) | Revalue, as drafted; don't | **Revalue.** Without it, an investor buying at today's value could later share in gain that built up before it joined ([26 CFR 1.704-1(b)(2)(iv)(f)][e704]; [26 U.S.C. 704(b)][us704]). Section 13.2 of the operating agreement allows it | Tax professional: the allocations that follow |

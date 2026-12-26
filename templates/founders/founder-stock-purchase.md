@@ -254,7 +254,7 @@ Legallas template founders/founder-stock-purchase version 1. Law checked 2026-11
 
 | Choice | Options | Recommendation and why | Where a lawyer should look |
 |---|---|---|---|
-| Vesting | A, four years with a cliff; B, credit; C, none | **A, or B if a founder has already worked for a real period.** A cliff means nothing vests until that date. Law firm guides describe this schedule as typical, though no data measures it ([document map](../../docs/design/document-set-and-law.md)). Vesting protects the founders who stay from someone leaving with everything, and investors may ask for it anyway. **C** avoids the 83(b) election, but it leaves no answer when a co-founder walks at month three, and investors may ask to re-vest | Whether a later re-vest counts as a new transfer for tax |
+| Vesting | A, four years with a cliff; B, credit; C, none | **A, or B if a founder has already worked for a real period.** A cliff means nothing vests until that date. Law firm guides describe this schedule as typical, though no data measures it ([document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md)). Vesting protects the founders who stay from someone leaving with everything, and investors may ask for it anyway. **C** avoids the 83(b) election, but it leaves no answer when a co-founder walks at month three, and investors may ask to re-vest | Whether a later re-vest counts as a new transfer for tax |
 | Does board service count as Service? | Exclude; include | **Exclude.** A director who no longer works in the business shouldn't vest, and the removal protection in 4(a) handles the unfair case. Including it means a founder can keep vesting by keeping a seat, and it makes every fight about the seat | A founder who stays as a paid adviser |
 | Repurchase price | Paid price, or lower of paid price and fair value | **Lower of the two,** as drafted. Unvested stock isn't really earned yet, and it matches custom | A founder who paid real value, for example by contributing technology |
 | Automatic or optional repurchase | Automatic unless directors decide otherwise; company must act | **Automatic.** A company in a fight forgets deadlines, and if the option lapses, the shares stay with the person who left. But it does take a decision to waive: the people left decide | Repurchase limits: [7-106-401][t7]; [8 Del. C. 160][d8s5] |
@@ -280,7 +280,7 @@ Legallas template founders/founder-stock-purchase version 1. Law checked 2026-11
 - **Enforceability of the Cause process and the 5(d) remedy.** No Colorado or Delaware decision on terms like this was checked.
 - **Whether terminating a founder to trigger a repurchase breaches good faith.** It's judge-made in both states.
 - **Whether a Colorado court would treat founder stock as wages.** [Montemayor][montemayor] concerned stock options and was read through passages only.
-- **What's customary** rests on general law firm guidance recorded in the [document map](../../docs/design/document-set-and-law.md), not data. Terms sold as "market" vary. No law firm's form was read or used.
+- **What's customary** rests on general law firm guidance recorded in the [document map](https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md), not data. Terms sold as "market" vary. No law firm's form was read or used.
 - **Tax treatment of section 4(a), section 7 and the good reason steps** is for your own tax professional to review.
 
 ## Sources

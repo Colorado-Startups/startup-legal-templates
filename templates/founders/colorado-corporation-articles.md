@@ -204,4 +204,4 @@ All statutes: Colorado Revised Statutes, 2026 edition, Title 7, from the [Office
 
 [t7]: https://olls.info/crs/crs2026-title-07.pdf
 [d8s4]: https://delcode.delaware.gov/title8/c001/sc04/index.html
-[map]: ../../docs/design/document-set-and-law.md
+[map]: https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md

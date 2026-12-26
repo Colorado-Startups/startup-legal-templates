@@ -176,4 +176,4 @@ Colorado's wage and non-compete laws still apply to people working here. See the
 [d8c5]: https://delcode.delaware.gov/title8/c005/index.html
 [defrcalc]: https://corp.delaware.gov/frtaxcalc/
 [d12c11]: https://delcode.delaware.gov/title12/c011/sc02/index.html
-[map]: ../../docs/design/document-set-and-law.md
+[map]: https://github.com/Colorado-Startups/legallas/blob/main/docs/design/document-set-and-law.md

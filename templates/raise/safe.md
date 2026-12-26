@@ -36,7 +36,7 @@ fields:
 
 ## Before you use this
 
-A SAFE is money now for stock later. Unlike a [convertible note](convertible-note.md), it isn't debt: no interest, no maturity date, no right to be repaid on a date. This is Legallas's own SAFE. The Y Combinator SAFE stays [pinned unmodified](../bundled-forms.md#pinned-files) for rounds that use it.
+A SAFE is money now for stock later. Unlike a [convertible note](convertible-note.md), it isn't debt: no interest, no maturity date, no right to be repaid on a date. This is Legallas's own SAFE. The Y Combinator SAFE stays [pinned unmodified](../../bundled-forms.md#pinned-files) for rounds that use it.
 
 | | |
 |---|---|
