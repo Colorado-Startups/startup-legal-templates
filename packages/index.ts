@@ -23,6 +23,25 @@ export {
 } from "./templates/index.js";
 
 export {
+  BUNDLED_FORMS_SUMMARY,
+  TEMPLATES,
+  TEMPLATE_PART_TOKENS,
+  TEMPLATE_TEXT,
+  getTemplate,
+  getTemplatePart,
+  isTemplateFile,
+  searchTemplates,
+  splitText,
+  templateParts,
+  tokensOf,
+  type BundledFormPinSummary,
+  type BundledFormsMetadata,
+  type CatalogTemplateEntry,
+  type SearchTemplatesFilter,
+  type TemplatePartResult,
+} from "./catalog/index.js";
+
+export {
   BASELINE,
   MONTH_NAMES,
   buildChecklist,
