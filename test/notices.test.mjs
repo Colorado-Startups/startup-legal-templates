@@ -134,6 +134,28 @@ test("validateTemplateHeader enforces exact licenses and law-check dates", () =>
     thirdPartyFormId: "series-seed",
   });
   assert.equal(seriesSeedNoAttribution.valid, false);
+
+  const unknownThirdParty = validateTemplateHeader({
+    id: "yc-safe-typo",
+    title: "YC SAFE typo",
+    licence: "CC0-1.0",
+    date_checked: "2026-11-02",
+    path: "raise",
+    entity: ["delaware-corporation"],
+    thirdPartyFormId: "yc-safes",
+  });
+  assert.equal(unknownThirdParty.valid, false);
+  assert.ok(unknownThirdParty.errors.some((e) => e.includes("unknown thirdPartyFormId")));
+
+  const impossibleDate = validateTemplateHeader({
+    id: "safe-note",
+    title: "SAFE note",
+    licence: "CC0-1.0",
+    date_checked: "2026-02-30",
+    path: "raise",
+    entity: ["delaware-corporation"],
+  });
+  assert.equal(impossibleDate.valid, false);
 });
 
 test("formatTemplateFooter produces valid removable A5 footer", () => {

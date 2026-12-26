@@ -144,6 +144,12 @@ export const THIRD_PARTY_FORM_LICENSES: Readonly<Record<ThirdPartyFormLicense["i
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+function isValidIsoDate(value: string): boolean {
+  if (!DATE_RE.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
 const DISALLOWED_ASSISTANT_NAME_PATTERNS: readonly RegExp[] = Object.freeze([
   /\blawyer\b/i,
   /\battorney\b/i,
@@ -188,8 +194,8 @@ export function formatTemplateFooter(id: string, version: string, dateChecked: s
   if (!cleanVersion || /[\r\n]/.test(cleanVersion)) {
     throw new TypeError("version must be a non-empty single-line string");
   }
-  if (!DATE_RE.test(cleanDate)) {
-    throw new TypeError(`dateChecked must use YYYY-MM-DD: ${cleanDate}`);
+  if (!isValidIsoDate(cleanDate)) {
+    throw new TypeError(`dateChecked must be a valid YYYY-MM-DD calendar date: ${cleanDate}`);
   }
   return `Legallas template ${cleanId} ${cleanVersion}. Law checked ${cleanDate}. Not reviewed by a lawyer. Have your own lawyer review. Delete this line before signing.`;
 }
@@ -213,13 +219,18 @@ export function validateTemplateHeader(header: TemplateHeaderInput): TemplateHea
 
   const licenceRaw = header.licence ?? header.license;
   const licence = typeof licenceRaw === "string" ? licenceRaw.trim() : "";
-  const isThirdParty =
+  const hasThirdPartyFormId = header.thirdPartyFormId !== undefined && header.thirdPartyFormId !== null;
+  const isKnownThirdParty =
     typeof header.thirdPartyFormId === "string" &&
     Object.hasOwn(THIRD_PARTY_FORM_LICENSES, header.thirdPartyFormId);
 
+  if (hasThirdPartyFormId && !isKnownThirdParty) {
+    errors.push(`unknown thirdPartyFormId: ${String(header.thirdPartyFormId)}`);
+  }
+
   if (!licence) {
     errors.push("licence must be a non-empty string");
-  } else if (isThirdParty) {
+  } else if (isKnownThirdParty) {
     const form = THIRD_PARTY_FORM_LICENSES[header.thirdPartyFormId as ThirdPartyFormLicense["id"]];
     if (/\bcc0\b/i.test(licence) && form.id !== "series-seed") {
       errors.push(`third-party form "${form.id}" cannot be re-licensed under CC0; keep "${form.spdxOrLicense}"`);
@@ -227,12 +238,12 @@ export function validateTemplateHeader(header: TemplateHeaderInput): TemplateHea
     if (form.id === "series-seed" && !/series\s+seed/i.test(licence) && !/upstream/i.test(licence)) {
       errors.push("series-seed form licence must preserve upstream Series Seed attribution");
     }
-  } else if (licence !== "CC0-1.0" && !licence.startsWith("CC0-1.0 ")) {
+  } else if (!hasThirdPartyFormId && licence !== "CC0-1.0" && !licence.startsWith("CC0-1.0 ")) {
     errors.push("original templates must carry licence: CC0-1.0");
   }
 
-  if (typeof header.date_checked !== "string" || !DATE_RE.test(header.date_checked)) {
-    errors.push("date_checked must use YYYY-MM-DD");
+  if (typeof header.date_checked !== "string" || !isValidIsoDate(header.date_checked)) {
+    errors.push("date_checked must be a valid YYYY-MM-DD calendar date");
   }
 
   if (typeof header.path !== "string" || header.path.trim().length === 0) {
