@@ -2,7 +2,7 @@
 
 > Legallas is an AI-powered Hero Agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before you sign, file or rely on anything.
 
-Open-source dual-licensed library providing **verbatim non-lawyer and non-tax-adviser notices**, third-party form license pinning (`bundled-forms.md`), CC0 1.0 startup legal templates (78 docs), zero-FS template catalog and 10k-token chunker (`./catalog`), 118-item baseline checklist, Colorado vs Delaware entity matrix, IRC Section 83(b) deadline calculator, and upcoming read-only MCP.
+Open-source dual-licensed library providing **verbatim non-lawyer and non-tax-adviser notices**, third-party form license pinning (`bundled-forms.md`), CC0 1.0 startup legal templates (78 docs), zero-FS template catalog and 10k-token chunker (`./catalog`), 118-item baseline checklist, Colorado vs Delaware entity matrix, IRC Section 83(b) deadline calculator, pure read-only MCP core and local stdio server (`./mcp`, `mcp:stdio`), and upcoming Streamable HTTP `/mcp` Worker.
 
 ```mermaid
 flowchart LR
@@ -15,11 +15,11 @@ flowchart LR
 
 | Surface | License | Location | Notes |
 | --- | --- | --- | --- |
-| Code, types, validators, tests, CI | `Apache-2.0` | [`LICENSE`](LICENSE), `packages/` | Zero runtime dependencies, zero `node:*` imports |
+| Code, types, validators, tests, CI | `Apache-2.0` | [`LICENSE`](LICENSE), `packages/`, `mcp/` | Zero runtime dependencies; zero `node:*` imports in `packages/` and `mcp/core.ts` (`mcp/stdio-server.ts` is the local Node stdio wrapper) |
 | Original legal templates | `CC0-1.0` | [`templates/LICENSE`](templates/LICENSE) | Public-domain dedication by Colorado Startups, LTD; no lawyer has reviewed this license choice |
 | Third-party public forms | Exact upstream license | [`bundled-forms.md`](bundled-forms.md) | YC SAFE (`CC BY-ND 4.0`), Common Paper MNDA (`CC BY 4.0`), Series Seed (`CC0` README grant), IRS forms (`17 U.S.C. 105`). Never re-licensed under CC0 |
 
-## What Ships Now (`SLT-1`, `SLT-2`, `SLT-3`, `SLT-4a`)
+## What Ships Now (`SLT-1`, `SLT-2`, `SLT-3`, `SLT-4a`, `SLT-4b`)
 
 | File / Export | Purpose |
 | --- | --- |
@@ -34,6 +34,7 @@ flowchart LR
 | `BASELINE`, `buildChecklist()`, `checklistSummary()`, `parseMatchInput()` | Pure 118-item checklist evaluator and date calculator (`./checklist`) |
 | `ENTITY_FORMS`, `ENTITY_MATRIX`, `matrixCites()`, `resolveMatrix()` | Colorado LLC vs Colorado C corp vs Delaware C corp comparison matrix with statute citation helpers (`./entity-matrix`) |
 | `section83bDueDate()`, `calculateSection83bDeadline()`, `effective83bDue()` | Pure IRC Section 83(b) / 7503 30-day postmark deadline calculator with historical holidays, service-center `extraHolidays`, and mandatory tax-law disclosure (`./section-83b`) |
+| `SERVER_INFO`, `INSTRUCTIONS`, `PROTOCOL_VERSIONS`, `toolDefinitions`, `createHandlers()`, `handleRpcMessage()`, `handleRpcRaw()`, `negotiateProtocolVersion()`, `validateMcpCopy()`, `assertCleanMcpMetadata()` | Pure read-only JSON-RPC 2.0 MCP core (`2024-11-05` to `2026-07-28`, 5 read-only tools with verbatim disclosures, `additionalProperties: false` & `uniqueItems: true` checks, `held-back/` and traversal rejection) plus `npm run mcp:stdio` (`./mcp`) |
 
 ## Quickstart
 
@@ -66,7 +67,7 @@ const footer = formatTemplateFooter("colorado-llc-articles", "v1.0", "2026-11-02
 | `SLT-2` | Extract 78 CC0 legal templates, 118-item baseline checklist, and CO/DE entity matrix | Done |
 | `SLT-3` | Extract pure IRC Section 83(b) / 7503 30-day deadline calculator package | Done |
 | `SLT-4a` | Build zero-FS template catalog, search, and 10k-token chunking package (`./catalog`) | Done |
-| `SLT-4b` | Build pure read-only MCP core, stdio server, and contract tests | Todo |
+| `SLT-4b` | Build pure read-only MCP core, stdio server, and contract tests | Done |
 | `SLT-4c` | Deploy zero-storage Streamable HTTP `/mcp` Worker and Official MCP Registry (`server.json`) | Todo |
 | `SLT-5` | Pin `startup-legal-templates` in `Legallas` via `product.lock` | Todo |
 
