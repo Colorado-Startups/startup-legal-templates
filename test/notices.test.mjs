@@ -135,6 +135,17 @@ test("validateTemplateHeader enforces exact licenses and law-check dates", () =>
   });
   assert.equal(seriesSeedNoAttribution.valid, false);
 
+  const seriesSeedWrongLicense = validateTemplateHeader({
+    id: "series-seed-co",
+    title: "Series Seed Colorado",
+    licence: "MIT (Series Seed)",
+    date_checked: "2026-11-02",
+    path: "raise",
+    entity: ["colorado-corporation"],
+    thirdPartyFormId: "series-seed",
+  });
+  assert.equal(seriesSeedWrongLicense.valid, false);
+
   const unknownThirdParty = validateTemplateHeader({
     id: "yc-safe-typo",
     title: "YC SAFE typo",
@@ -158,6 +169,58 @@ test("validateTemplateHeader enforces exact licenses and law-check dates", () =>
   assert.equal(impossibleDate.valid, false);
 });
 
+test("validateTemplateHeader enforces exact upstream licenses for every known thirdPartyFormId", () => {
+  const base = {
+    id: "third-party-form",
+    title: "Third-Party Form",
+    date_checked: "2026-11-02",
+    path: "raise",
+    entity: ["delaware-corporation"],
+  };
+
+  for (const entry of Object.values(THIRD_PARTY_FORM_LICENSES)) {
+    const res = validateTemplateHeader({
+      ...base,
+      licence: entry.spdxOrLicense,
+      thirdPartyFormId: entry.id,
+    });
+    assert.equal(res.valid, true, `${entry.id} canonical spdxOrLicense failed: ${res.errors.join("; ")}`);
+  }
+
+  const accepted = [
+    ["yc-safe", "CC-BY-ND-4.0"],
+    ["yc-safe", "CC BY-ND 4.0"],
+    ["common-paper-nda", "CC-BY-4.0"],
+    ["common-paper-nda", "CC BY 4.0"],
+    ["irs-forms", "17 U.S.C. 105"],
+    ["irs-forms", "17 U.S.C. 105 (federal work, no copyright)"],
+    ["series-seed", "CC0-1.0 (upstream README grant)"],
+    ["series-seed", "CC0 (Series Seed 3.2)"],
+  ];
+  for (const [thirdPartyFormId, licence] of accepted) {
+    const res = validateTemplateHeader({ ...base, thirdPartyFormId, licence });
+    assert.equal(res.valid, true, `expected ${thirdPartyFormId} + ${licence} to pass: ${res.errors.join("; ")}`);
+  }
+
+  const rejected = [
+    ["yc-safe", "MIT"],
+    ["yc-safe", "CC-BY-4.0"],
+    ["yc-safe", "CC0-1.0"],
+    ["common-paper-nda", "Proprietary"],
+    ["common-paper-nda", "CC-BY-ND-4.0"],
+    ["common-paper-nda", "CC0-1.0"],
+    ["irs-forms", "Apache-2.0"],
+    ["irs-forms", "MIT"],
+    ["irs-forms", "CC0-1.0"],
+    ["series-seed", "CC0-1.0"],
+    ["series-seed", "MIT (Series Seed)"],
+  ];
+  for (const [thirdPartyFormId, licence] of rejected) {
+    const res = validateTemplateHeader({ ...base, thirdPartyFormId, licence });
+    assert.equal(res.valid, false, `expected ${thirdPartyFormId} + ${licence} to fail`);
+  }
+});
+
 test("formatTemplateFooter produces valid removable A5 footer", () => {
   assert.equal(
     formatTemplateFooter("safe-draft", "v1.0", "2026-11-02"),
@@ -175,6 +238,79 @@ test("checkBannedLookupTerms and isDisallowedAssistantName catch prohibited term
   assert.deepEqual(
     checkBannedLookupTerms("Record listed under the spelling searched on 2026-11-02."),
     [],
+  );
+
+  // Approved A9 "Nothing listed." text containing exact mandatory disclaimer
+  const nothingListed =
+    'Nothing listed. SEC EDGAR showed nothing for "Harbor Labs LLC" on 2026-11-02. That means only that this search of this source, with this spelling, came back empty. It doesn\'t clear anyone.';
+  assert.deepEqual(checkBannedLookupTerms(nothingListed), []);
+
+  // Mandatory disclaimer never exempts other judgmental uses of "clear"
+  assert.deepEqual(
+    checkBannedLookupTerms("It doesn't clear anyone. The founder is clear."),
+    ["clear"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms("This does not clear anyone."),
+    ["clear"],
+  );
+
+  // Conditional "good standing"
+  assert.deepEqual(
+    checkBannedLookupTerms("The company is in good standing."),
+    ["good standing"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms('Source\'s words: "Good Standing".'),
+    ["good standing"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms("Colorado SOS shows good standing as of 2026-11-02."),
+    ["good standing"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms(
+      'Colorado Secretary of State lists a record under "Harbor Labs LLC" as of 2026-11-02. Source\'s words: "Good Standing".',
+    ),
+    [],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms(
+      'Colorado Secretary of State lists a record as of 2026-11-02. Source\'s words: "Good Standing". That means good standing.',
+    ),
+    ["good standing"],
+  );
+
+  // Conditional "not registered"
+  assert.deepEqual(
+    checkBannedLookupTerms("Harbor Labs is not registered."),
+    ["not registered"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms("SEC EDGAR shows not registered."),
+    ["not registered"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms('"Harbor Labs LLC" is not registered.'),
+    ["not registered"],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms('SEC EDGAR showed not registered for spelling "Harbor Labs LLC".'),
+    [],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms(
+      'Custom Registry showed not registered for "Harbor Labs LLC".',
+      { source: "Custom Registry", spelling: "Harbor Labs LLC" },
+    ),
+    [],
+  );
+  assert.deepEqual(
+    checkBannedLookupTerms(
+      "Custom Registry showed not registered.",
+      { source: "Custom Registry", spelling: "Harbor Labs LLC" },
+    ),
+    ["not registered"],
   );
 
   assert.equal(isDisallowedAssistantName("My Lawyer Bot"), true);

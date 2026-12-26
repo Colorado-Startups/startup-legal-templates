@@ -7,6 +7,7 @@ export {
   isDisallowedAssistantName,
   validateTemplateHeader,
   type FullNoticeSections,
+  type LookupTermCheckContext,
   type ProductNotices,
   type TemplateHeaderInput,
   type TemplateHeaderValidationResult,

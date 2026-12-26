@@ -50,6 +50,12 @@ export interface TemplateHeaderInput {
   readonly thirdPartyFormId?: unknown;
 }
 
+export interface LookupTermCheckContext {
+  readonly source?: string;
+  readonly date?: string;
+  readonly spelling?: string;
+}
+
 export interface TemplateHeaderValidationResult {
   readonly valid: boolean;
   readonly errors: string[];
@@ -162,6 +168,24 @@ const DISALLOWED_ASSISTANT_NAME_PATTERNS: readonly RegExp[] = Object.freeze([
   /\badvocate\b/i,
 ]);
 
+const THIRD_PARTY_LICENSE_PATTERNS: Readonly<Record<ThirdPartyFormLicense["id"], RegExp>> = Object.freeze({
+  "yc-safe": /\bCC(?:-BY-ND-|\s+BY-ND\s+)4\.0\b/i,
+  "common-paper-nda": /\bCC(?:-BY-|\s+BY\s+)4\.0\b/i,
+  "irs-forms": /\b17\s+U\.S\.C\.\s*(?:§\s*)?105\b/i,
+  "series-seed": /\bCC0(?:-1\.0|\s+1\.0)?\b/i,
+});
+
+const MANDATORY_NOT_CLEAR_DISCLAIMER_RE = /\bIt doesn['’]t clear anyone\./gi;
+const GOOD_STANDING_RE = /\bgood\s+standing\b/gi;
+const NOT_REGISTERED_RE = /\bnot\s+registered\b/i;
+const QUOTED_SPAN_RE = /"([^"\n]+)"|“([^”\n]+)”/g;
+const EXPLICIT_DATE_RE =
+  /\b\d{4}-\d{2}-\d{2}\b|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}\b|\b\d{1,2}\/\d{1,2}\/\d{4}\b/i;
+const GOOD_STANDING_SOURCE_RE =
+  /\b(?:source(?:'s|’s)?\s+words|source|field|status|as\s+of|lists\s+a\s+record|reported|secretary\s+of\s+state|division\s+of\s+(?:corporations|securities)|colorado\s+sos|finra|brokercheck|sec|edgar|iapd|registry|filing)\b/i;
+const NOT_REGISTERED_SOURCE_RE =
+  /\b(?:SEC|EDGAR|FINRA|BrokerCheck|IAPD|IRS|USPTO|Secretary\s+of\s+State|Division\s+of\s+(?:Securities|Corporations)|Colorado\s+SOS|Colorado\s+Open\s+Data|Department\s+of\s+State|state\s+(?:securities\s+)?regulator|registry|database|source)\b|\b(?:in|on|from|per|according\s+to)\s+[A-Z][A-Za-z0-9&.'-]*(?:\s+[A-Z][A-Za-z0-9&.'-]*)*\b/;
+
 const BANNED_LOOKUP_TERM_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = Object.freeze([
   ["clean", /\bclean\b/i],
   ["clear", /\bclear\b/i],
@@ -232,11 +256,20 @@ export function validateTemplateHeader(header: TemplateHeaderInput): TemplateHea
     errors.push("licence must be a non-empty string");
   } else if (isKnownThirdParty) {
     const form = THIRD_PARTY_FORM_LICENSES[header.thirdPartyFormId as ThirdPartyFormLicense["id"]];
-    if (/\bcc0\b/i.test(licence) && form.id !== "series-seed") {
-      errors.push(`third-party form "${form.id}" cannot be re-licensed under CC0; keep "${form.spdxOrLicense}"`);
-    }
-    if (form.id === "series-seed" && !/series\s+seed/i.test(licence) && !/upstream/i.test(licence)) {
-      errors.push("series-seed form licence must preserve upstream Series Seed attribution");
+    const pattern = THIRD_PARTY_LICENSE_PATTERNS[form.id];
+    if (form.id !== "series-seed") {
+      if (/\bcc0\b/i.test(licence)) {
+        errors.push(`third-party form "${form.id}" cannot be re-licensed under CC0; keep "${form.spdxOrLicense}"`);
+      } else if (!pattern.test(licence)) {
+        errors.push(`third-party form "${form.id}" must keep upstream license "${form.spdxOrLicense}"`);
+      }
+    } else {
+      if (!pattern.test(licence)) {
+        errors.push(`third-party form "${form.id}" must keep upstream license "${form.spdxOrLicense}"`);
+      }
+      if (!/series\s+seed/i.test(licence) && !/upstream/i.test(licence)) {
+        errors.push("series-seed form licence must preserve upstream Series Seed attribution");
+      }
     }
   } else if (!hasThirdPartyFormId && licence !== "CC0-1.0" && !licence.startsWith("CC0-1.0 ")) {
     errors.push("original templates must carry licence: CC0-1.0");
@@ -261,19 +294,74 @@ export function validateTemplateHeader(header: TemplateHeaderInput): TemplateHea
   return { valid: errors.length === 0, errors };
 }
 
+function collectQuotedSpans(text: string): Array<{ start: number; end: number; content: string }> {
+  const spans: Array<{ start: number; end: number; content: string }> = [];
+  for (const match of text.matchAll(QUOTED_SPAN_RE)) {
+    const start = match.index;
+    const raw = match[0];
+    const content = match[1] ?? match[2] ?? "";
+    spans.push({ start, end: start + raw.length, content });
+  }
+  return spans;
+}
+
 /**
  * Returns any A9 banned judgmental terms found in lookup output text.
+ * Exempts only the exact mandatory A9 disclaimer "It doesn't clear anyone."
+ * and allows "good standing" / "not registered" only with required source context.
  */
-export function checkBannedLookupTerms(text: string): string[] {
+export function checkBannedLookupTerms(text: string, context?: LookupTermCheckContext): string[] {
   if (typeof text !== "string" || !text) {
     return [];
   }
+  const sanitized = text.replace(MANDATORY_NOT_CLEAR_DISCLAIMER_RE, " ");
+  const sanitizedLower = sanitized.toLowerCase();
   const found: string[] = [];
   for (const [term, pattern] of BANNED_LOOKUP_TERM_PATTERNS) {
-    if (pattern.test(text)) {
+    if (pattern.test(sanitized)) {
       found.push(term);
     }
   }
+
+  const quotedSpans = collectQuotedSpans(sanitized);
+
+  const goodStandingMatches = [...sanitized.matchAll(GOOD_STANDING_RE)];
+  if (goodStandingMatches.length > 0) {
+    const ctxDate = context?.date?.trim() ?? "";
+    const ctxSource = context?.source?.trim() ?? "";
+    const hasDate = (ctxDate.length > 0 && text.includes(ctxDate)) || EXPLICIT_DATE_RE.test(text);
+    const hasSource =
+      (ctxSource.length > 0 && text.toLowerCase().includes(ctxSource.toLowerCase())) ||
+      GOOD_STANDING_SOURCE_RE.test(sanitized);
+    const allQuoted = goodStandingMatches.every((match) => {
+      const start = match.index;
+      const end = start + match[0].length;
+      return quotedSpans.some((span) => start > span.start && end < span.end);
+    });
+    if (!allQuoted || !hasDate || !hasSource) {
+      found.push("good standing");
+    }
+  }
+
+  if (NOT_REGISTERED_RE.test(sanitized)) {
+    const ctxSource = context?.source?.trim() ?? "";
+    const ctxSpelling = context?.spelling?.trim() ?? "";
+    const validFromContext =
+      ctxSource.length > 0 &&
+      ctxSpelling.length > 0 &&
+      ctxSpelling.toLowerCase() !== "not registered" &&
+      sanitizedLower.includes(ctxSource.toLowerCase()) &&
+      sanitizedLower.includes(ctxSpelling.toLowerCase());
+    const hasQuotedSpelling = quotedSpans.some((span) => {
+      const trimmed = span.content.trim();
+      return trimmed.length >= 2 && trimmed.length <= 120 && trimmed.toLowerCase() !== "not registered";
+    });
+    const validFromText = NOT_REGISTERED_SOURCE_RE.test(sanitized) && hasQuotedSpelling;
+    if (!validFromContext && !validFromText) {
+      found.push("not registered");
+    }
+  }
+
   return found;
 }
 
