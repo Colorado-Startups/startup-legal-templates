@@ -2,7 +2,7 @@
 
 > Legallas is an AI-powered Hero Agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before you sign, file or rely on anything.
 
-> Open-source dual-licensed library (`@colorado-startups/startup-legal-templates`) providing verbatim non-lawyer and non-tax-adviser notices, 78 YAML-front-matter documents (CC0 1.0 original templates plus `bundled-forms.md` third-party SHA-256 pins), 118-item baseline checklist, Colorado vs Delaware entity matrix, and (planned) IRC 83(b) calculator and read-only MCP.
+> Open-source dual-licensed library (`@colorado-startups/startup-legal-templates`) providing verbatim non-lawyer and non-tax-adviser notices, 78 YAML-front-matter documents (CC0 1.0 original templates plus `bundled-forms.md` third-party SHA-256 pins), 118-item baseline checklist, Colorado vs Delaware entity matrix, pure IRC 83(b) / 7503 deadline calculator, and (planned) read-only MCP.
 
 ## Core Facts
 
@@ -18,6 +18,7 @@
 - `./templates` -> `dist/packages/templates/index.js` / `dist/packages/templates/index.d.ts`
 - `./checklist` -> `dist/packages/checklist/index.js` / `dist/packages/checklist/index.d.ts`
 - `./entity-matrix` -> `dist/packages/entity-matrix/index.js` / `dist/packages/entity-matrix/index.d.ts`
+- `./section-83b` -> `dist/packages/section-83b/index.js` / `dist/packages/section-83b/index.d.ts`
 
 ## Documentation
 
