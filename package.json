@@ -32,6 +32,10 @@
     "./section-83b": {
       "types": "./dist/packages/section-83b/index.d.ts",
       "default": "./dist/packages/section-83b/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/core.d.ts",
+      "default": "./dist/mcp/core.js"
     }
   },
   "files": [
@@ -59,6 +63,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "prepare": "npm run build",
+    "mcp:stdio": "node dist/mcp/stdio-server.js",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {

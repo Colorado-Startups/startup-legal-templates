@@ -9,6 +9,6 @@
     "outDir": "dist",
     "rootDir": "."
   },
-  "include": ["packages/**/*.ts"],
+  "include": ["packages/**/*.ts", "mcp/**/*.ts"],
   "exclude": ["**/*.test.ts", "test/**"]
 }
