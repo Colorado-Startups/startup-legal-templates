@@ -21,10 +21,11 @@ export function isTemplateFile(relPath: string): boolean {
   const segments = normalized.split("/");
   if (segments.some((seg) => seg === "..")) return false;
   if (!normalized.endsWith(".md")) return false;
-  const base = segments[segments.length - 1] ?? "";
+  const cleanSegments = segments.filter((seg) => seg && seg !== ".");
+  const base = cleanSegments[cleanSegments.length - 1] ?? "";
   if (base === "README.md") return false;
-  if (normalized === "bundled-forms.md") return false;
-  if (segments.includes("held-back")) return false;
+  if (cleanSegments.join("/") === "bundled-forms.md") return false;
+  if (cleanSegments.includes("held-back")) return false;
   return true;
 }
 

@@ -59,6 +59,8 @@ test("isTemplateFile and splitText match Legallas chunking semantics", () => {
     "README.md",
     "founders/README.md",
     "bundled-forms.md",
+    "./bundled-forms.md",
+    ".\\bundled-forms.md",
     "held-back/x.md",
     "founders/held-back/x.md",
     "../escape.md",
@@ -171,6 +173,9 @@ test("searchTemplates filters and ranks deterministically", () => {
 
   const limited = searchTemplates({ path: "startup-forms", limit: 3 });
   assert.equal(limited.length, 3);
+  for (const badLimit of [-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.throws(() => searchTemplates({ limit: badLimit }), RangeError);
+  }
 
   const exactId = searchTemplates({ query: "raise/safe" });
   assert.equal(exactId[0]?.id, "raise/safe");

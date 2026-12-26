@@ -27,9 +27,10 @@ function isTemplateFile(relPath) {
   const segments = normalized.split("/");
   if (segments.some((seg) => seg === "..")) return false;
   if (!normalized.endsWith(".md")) return false;
-  if (segments[segments.length - 1] === "README.md") return false;
-  if (normalized === "bundled-forms.md") return false;
-  if (segments.includes("held-back")) return false;
+  const cleanSegments = segments.filter((seg) => seg && seg !== ".");
+  if (cleanSegments[cleanSegments.length - 1] === "README.md") return false;
+  if (cleanSegments.join("/") === "bundled-forms.md") return false;
+  if (cleanSegments.includes("held-back")) return false;
   return true;
 }
 

@@ -128,6 +128,9 @@ function rankTemplate(
 export function searchTemplates(
   filter: SearchTemplatesFilter = {},
 ): readonly CatalogTemplateEntry[] {
+  if (filter.limit !== undefined && (!Number.isInteger(filter.limit) || filter.limit < 0)) {
+    throw new RangeError(`limit must be a non-negative integer, got ${filter.limit}`);
+  }
   const pathFilter = filter.path?.trim().toLowerCase() ?? "";
   const kindFilter = filter.kind?.trim().toLowerCase() ?? "";
   const entityFilter = filter.entity?.trim().toLowerCase() ?? "";
@@ -157,11 +160,15 @@ export function searchTemplates(
   }
 
   if (terms.length > 0) {
-    matched.sort((a, b) => a.rank - b.rank || a.entry.filePath.localeCompare(b.entry.filePath));
+    matched.sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        (a.entry.filePath < b.entry.filePath ? -1 : a.entry.filePath > b.entry.filePath ? 1 : 0),
+    );
   }
 
   const results = matched.map((item) => item.entry);
-  if (filter.limit !== undefined && Number.isInteger(filter.limit) && filter.limit >= 0) {
+  if (filter.limit !== undefined) {
     return results.slice(0, filter.limit);
   }
   return results;
