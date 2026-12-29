@@ -23,6 +23,10 @@ function runPackDryRun() {
 function collectExportPaths(exportsField) {
   const targets = new Set();
   for (const [, spec] of Object.entries(exportsField)) {
+    if (typeof spec === "string") {
+      targets.add(spec.replace(/^\.\//, ""));
+      continue;
+    }
     assert.equal(typeof spec, "object");
     for (const value of Object.values(spec)) {
       if (typeof value === "string") {
