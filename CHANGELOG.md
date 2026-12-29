@@ -6,14 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Added
-
-- Five original `CC0-1.0` venture debt, equipment financing, and credit facility templates under `templates/raise/venture-debt/` (`term-sheet-comparison`, `board-consent-debt-warrant`, `warrant-coverage-dilution-guide`, `subordination-negative-pledge-checklist`, `debt-covenant-reporting-calendar`) and five matching baseline checklist rows (`118 -> 123`), with regenerated `./catalog` (`76 -> 81` active, `78 -> 83` total docs) (`SLT-13`).
-
 ## [0.2.0] - 2026-12-29
 
 ### Added
 
+- Five original `CC0-1.0` venture debt, equipment financing, and credit facility templates under `templates/raise/venture-debt/` (`term-sheet-comparison`, `board-consent-debt-warrant`, `warrant-coverage-dilution-guide`, `subordination-negative-pledge-checklist`, `debt-covenant-reporting-calendar`) and five matching baseline checklist rows (`118 -> 123`), with regenerated `./catalog` (`76 -> 81` active, `78 -> 83` total docs) (`SLT-13`).
 - `CHANGELOG.md`, `CONTRIBUTING.md`, and `CODE_OF_CONDUCT.md`.
 - `test/pack.test.mjs` verifying `npm pack --dry-run --json` exports coverage, dual-license files, and forbidden-path exclusions (`npm run check:pack`).
 - Tag-triggered `.github/workflows/release.yml` with pinned action SHAs, gitleaks history scan, dry-run checks, OIDC Trusted Publishing (`id-token: write`, `--provenance`), and GitHub Release creation.
