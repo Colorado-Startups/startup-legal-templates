@@ -41,6 +41,8 @@
   "files": [
     "dist/",
     "templates/",
+    "!templates/held-back/",
+    "!templates/held-back/**",
     "docs/checklist/baseline.toml",
     "bundled-forms.md",
     "docs/legal/product-notices.md",

@@ -8,6 +8,7 @@ const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url),
 
 function runPackDryRun() {
   const stdout = execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+    cwd: new URL("..", import.meta.url),
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -58,7 +59,7 @@ test("npm pack tarball includes every export target and dual-license file withou
     assert.ok(packed.has(file), `missing required file in tarball: ${file}`);
   }
 
-  const forbiddenPrefixes = ["test/", ".github/", "tools/", ".git/"];
+  const forbiddenPrefixes = ["test/", ".github/", "tools/", ".git/", "templates/held-back/"];
   const forbiddenPatterns = [/\.env($|\.)/i, /\.key$/i, /\.pem$/i];
   for (const path of packed) {
     for (const prefix of forbiddenPrefixes) {
