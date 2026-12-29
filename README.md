@@ -70,6 +70,17 @@ const footer = formatTemplateFooter("colorado-llc-articles", "v1.0", "2026-11-02
 | `SLT-4b` | Build pure read-only MCP core, stdio server, and contract tests | Done |
 | `SLT-4c` | Deploy zero-storage Streamable HTTP `/mcp` Worker and Official MCP Registry (`server.json`) | Todo |
 | `SLT-5` | Pin `startup-legal-templates` in `Legallas` via `product.lock` | Todo |
+| `SLT-9` | Publish `@colorado-startups/startup-legal-templates` package and OIDC provenance release workflow | In Progress |
+
+## Releases & OIDC Provenance
+
+Tagged releases (`vX.Y.Z`) run [`.github/workflows/release.yml`](.github/workflows/release.yml): `verify` (metadata, lockfile, `CHANGELOG.md`, gitleaks, build, tests, `npm run check:pack`, `npm publish --dry-run`) -> `publish-npm` (`id-token: write`, `--provenance`, zero stored npm tokens) -> `github-release`.
+
+One-time npmjs.org bootstrap before pushing the first `v*` tag:
+
+1. Create or stage the initial `@colorado-startups/startup-legal-templates` package on npmjs.org.
+2. Configure Trusted Publishing (`Colorado-Startups` / `startup-legal-templates` / `release.yml`).
+3. Confirm `.github/workflows/release.yml` passes via `workflow_dispatch` on `main`, then push annotated tag `v0.2.0`.
 
 ## Local Checks
 
@@ -79,6 +90,7 @@ npm run check:dashes
 npm run typecheck
 npm run build
 npm test
+npm run check:pack
 ```
 
 ## Security & License
