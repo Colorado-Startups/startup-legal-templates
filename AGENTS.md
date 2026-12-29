@@ -4,7 +4,7 @@ Instructions for coding agents and contributors working in `Colorado-Startups/st
 
 | Topic | Rule |
 | --- | --- |
-| Scope | Dual-licensed startup legal templates (`CC0-1.0` original templates in `templates/`), 118-item legal checklist, Colorado vs Delaware entity matrix, IRC 83(b) deadline calculator, and read-only MCP (`Apache-2.0` code) |
+| Scope | Dual-licensed startup legal templates (`CC0-1.0` original templates in `templates/`), 123-item legal checklist, Colorado vs Delaware entity matrix, IRC 83(b) deadline calculator, and read-only MCP (`Apache-2.0` code) |
 | Legal notice | Preserve verbatim notices from `docs/legal/product-notices.md`: not a lawyer or law firm, no legal or tax advice, and no attorney-client relationship |
 | Licensing boundary | Never re-license third-party forms (YC SAFE, Series Seed, Common Paper, IRS) under CC0; keep exact upstream licenses and SHA-256 pins in `bundled-forms.md` |
 | Public repo hygiene | Zero secrets, tokens, personal data, or Hero Agent brand/3D assets |

@@ -126,7 +126,7 @@ export const ENTITY_FACTOR_IDS: readonly string[] = Object.freeze(
   ENTITY_MATRIX.map((factor) => factor.id),
 );
 
-export const MAX_TEMPLATE_LIMIT = 76;
+export const MAX_TEMPLATE_LIMIT = 81;
 export const DEFAULT_TEMPLATE_LIMIT = 20;
 export const MIN_TEMPLATE_PART_TOKENS = 250;
 export const MAX_CHECKLIST_ITEMS_LIMIT = 50;

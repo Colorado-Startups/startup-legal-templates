@@ -45,11 +45,11 @@ function item(company, id, matches = [], today = TODAY) {
 
 const dates = (served) => served.dates.map((date) => date.date);
 
-test("BASELINE carries all 118 items matching docs/checklist/baseline.toml ids", () => {
-  assert.equal(BASELINE.items.length, 118);
+test("BASELINE carries all 123 items matching docs/checklist/baseline.toml ids", () => {
+  assert.equal(BASELINE.items.length, 123);
   const toml = readFileSync(resolve(ROOT, "docs/checklist/baseline.toml"), "utf8");
   const blocks = toml.split(/^\[\[item\]\]\s*$/m).slice(1);
-  assert.equal(blocks.length, 118);
+  assert.equal(blocks.length, 123);
   const tomlIds = blocks.map((block) => {
     const m = /^id\s*=\s*"([^"]+)"/m.exec(block);
     assert.ok(m, "missing id in [[item]] block");
@@ -59,7 +59,7 @@ test("BASELINE carries all 118 items matching docs/checklist/baseline.toml ids",
     BASELINE.items.map((entry) => entry.id),
     tomlIds,
   );
-  assert.equal(new Set(tomlIds).size, 118);
+  assert.equal(new Set(tomlIds).size, 123);
 });
 
 test("83(b): 30 days after each transfer, in calendar days", () => {

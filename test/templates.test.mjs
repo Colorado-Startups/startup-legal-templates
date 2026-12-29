@@ -24,12 +24,12 @@ function collectMarkdown(dir, out = []) {
   return out.sort();
 }
 
-test("all 78 template documents carry valid YAML front matter, license, and law-check dates", () => {
+test("all 83 template documents carry valid YAML front matter, license, and law-check dates", () => {
   const files = [
     join(ROOT, "bundled-forms.md"),
     ...TEMPLATE_SUBDIRS.flatMap((sub) => collectMarkdown(join(ROOT, "templates", sub))),
   ];
-  assert.equal(files.length, 78, `expected 78 front matter documents, found ${files.length}`);
+  assert.equal(files.length, 83, `expected 83 front matter documents, found ${files.length}`);
 
   const ids = new Set();
   for (const file of files) {
