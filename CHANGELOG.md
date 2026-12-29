@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-29
+
+### Changed
+
+- Initial live `npmjs.org` OIDC Trusted Publishing release (83 template docs and 123 baseline checklist items, including `SLT-13`), superseding staged version `0.2.0`.
+
 ## [0.2.0] - 2026-12-29
 
 ### Added
