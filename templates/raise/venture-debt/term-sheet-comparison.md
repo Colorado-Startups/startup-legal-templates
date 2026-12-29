@@ -49,25 +49,31 @@ Use this worksheet to compare non-dilutive debt proposals side by side before ta
 | End-of-term fee | Balloon / final payment fee common | Residual purchase option (e.g., USD 1 or FMV) | Early termination fee common |
 | Financial covenants | Minimum cash, revenue, or MAC clause | Limited to asset upkeep and insurance | Borrowing base, concentration limits, and lockbox |
 
+<!-- TEMPLATE START -->
+
 ## Effective cost comparison worksheet
 
-Enter values from each lender's term sheet for `COMPANY_NAME` (`FACILITY_AMOUNT`, `LENDER_NAME`).
+Enter values from each lender's term sheet for {{COMPANY_NAME}} ({{FACILITY_AMOUNT}}, {{LENDER_NAME}}).
 
 | Line item | Formula or source | Offer A | Offer B | Offer C |
 | --- | --- | --- | --- | --- |
 | Commitment amount | Stated principal | | | |
-| Draw deadline | `DRAW_PERIOD_END` | | | |
-| Interest-only period | `INTEREST_ONLY_MONTHS` | | | |
-| Amortization period | `AMORTIZATION_MONTHS` | | | |
+| Draw deadline | {{DRAW_PERIOD_END}} | | | |
+| Interest-only period | {{INTEREST_ONLY_MONTHS}} | | | |
+| Amortization period | {{AMORTIZATION_MONTHS}} | | | |
 | Origination / facility fee | Upfront % x commitment | | | |
 | Final / end-of-term payment | % x drawn principal | | | |
 | Prepayment penalty | Declining schedule (Year 1 / 2 / 3) | | | |
-| Warrant coverage | `WARRANT_COVERAGE_PERCENT` x commitment | | | |
+| Warrant coverage | {{WARRANT_COVERAGE_PERCENT}} x commitment | | | |
 | Deposit / banking exclusivity | Required % of cash held at lender | | | |
 | Material adverse change (MAC) clause | Objective vs lender-subjective | | | |
 | Lender legal fee cap | Deposit paid at term sheet | | | |
 
 > This is arithmetic on the numbers you entered. It doesn't say whether the price is fair.
+
+Legallas template raise/venture-debt/term-sheet-comparison version 1. Law checked 2026-12-29. Not reviewed by a lawyer. Have your own lawyer review. Delete this line before signing.
+
+<!-- TEMPLATE END -->
 
 ## Key statutory checkpoints
 

@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-29
+
+### Fixed
+
+- Converted declared front-matter fields in the three fillable venture debt templates (`board-consent-debt-warrant`, `debt-covenant-reporting-calendar`, `term-sheet-comparison`) from backticked names to `{{FIELD}}` placeholders with `<!-- TEMPLATE START -->` / `<!-- TEMPLATE END -->` markers and A5 removable footers.
+- Restored a Markdown link target `[templates/raise/series-seed-colorado.md](templates/raise/series-seed-colorado.md)` in `bundled-forms.md` under `## May ship`.
+- Exported `./package.json` in `package.json` `"exports"` for consumer tooling resolution.
+
 ## [0.2.1] - 2026-12-29
 
 ### Changed

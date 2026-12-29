@@ -44,24 +44,26 @@ A board consent authorizes the company to borrow money, grant a security interes
 | Security interest authority | `8 Del. C. 272` / `C.R.S. 7-112-101` | Board may authorize mortgages/pledges of corporate assets unless charter restricts it |
 | Securities exemption | `15 U.S.C. 77d(a)(2)` / `17 CFR 230.506` | A warrant is a security; verify accredited status and Form D deadline (15 days after first sale) |
 
+<!-- TEMPLATE START -->
+
 ## Action by Unanimous Written Consent of the Board of Directors
 
-**Company:** `COMPANY_NAME`, a `STATE_OF_INCORPORATION` corporation (the "Company")
-**Date:** `CONSENT_DATE`
+**Company:** {{COMPANY_NAME}}, a {{STATE_OF_INCORPORATION}} corporation (the "Company")
+**Date:** {{CONSENT_DATE}}
 
 Pursuant to the governing corporate statute (`8 Del. C. 141(f)` for a Delaware corporation or `C.R.S. 7-108-202` for a Colorado corporation) and the Company's Bylaws, the undersigned, being all of the members of the Board of Directors of the Company, hereby adopt the following resolutions by unanimous written consent:
 
 ### 1. Approval of Loan and Security Documents
 
-**RESOLVED**, that the Company is authorized to enter into a loan and security agreement, credit facility, or equipment financing agreement (together with related promissory notes, control agreements, intellectual property security agreements or negative pledges, UCC-1 financing statements, and payoff or subordination letters, collectively the "Loan Documents") with `LENDER_NAME` (the "Lender") providing for borrowings of up to `FACILITY_AMOUNT` at an interest rate of `INTEREST_RATE`, maturing on `MATURITY_DATE`, on substantially the terms presented to the Board.
+**RESOLVED**, that the Company is authorized to enter into a loan and security agreement, credit facility, or equipment financing agreement (together with related promissory notes, control agreements, intellectual property security agreements or negative pledges, UCC-1 financing statements, and payoff or subordination letters, collectively the "Loan Documents") with {{LENDER_NAME}} (the "Lender") providing for borrowings of up to {{FACILITY_AMOUNT}} at an interest rate of {{INTEREST_RATE}}, maturing on {{MATURITY_DATE}}, on substantially the terms presented to the Board.
 
 **RESOLVED FURTHER**, that the Company is authorized to grant the Lender a security interest in the collateral described in the Loan Documents and to file or authorize the filing of UCC financing statements as required to perfect such security interest.
 
 ### 2. Authorization and Reservation of Warrant
 
-**RESOLVED**, that in connection with the Loan Documents and pursuant to `8 Del. C. 157` or `C.R.S. 7-106-205` (as applicable), the Company is authorized to issue to the Lender (or its permitted affiliate) a warrant (the "Warrant") to purchase `WARRANT_SHARES_OR_FORMULA` of `WARRANT_CLASS` stock at an exercise price of `WARRANT_EXERCISE_PRICE` per share, in substantially the form presented to the Board.
+**RESOLVED**, that in connection with the Loan Documents and pursuant to `8 Del. C. 157` or `C.R.S. 7-106-205` (as applicable), the Company is authorized to issue to the Lender (or its permitted affiliate) a warrant (the "Warrant") to purchase {{WARRANT_SHARES_OR_FORMULA}} of {{WARRANT_CLASS}} stock at an exercise price of {{WARRANT_EXERCISE_PRICE}} per share, in substantially the form presented to the Board.
 
-**RESOLVED FURTHER**, that the Company shall reserve out of its authorized and unissued shares a sufficient number of shares of `WARRANT_CLASS` stock (and underlying common stock upon conversion, if preferred) solely for issuance upon exercise of the Warrant, and that upon valid exercise and payment of the exercise price (or net exercise if permitted), such shares shall be validly issued, fully paid, and non-assessable.
+**RESOLVED FURTHER**, that the Company shall reserve out of its authorized and unissued shares a sufficient number of shares of {{WARRANT_CLASS}} stock (and underlying common stock upon conversion, if preferred) solely for issuance upon exercise of the Warrant, and that upon valid exercise and payment of the exercise price (or net exercise if permitted), such shares shall be validly issued, fully paid, and non-assessable.
 
 ### 3. Securities Law Compliance
 
@@ -69,7 +71,7 @@ Pursuant to the governing corporate statute (`8 Del. C. 141(f)` for a Delaware c
 
 ### 4. Officer Authorization and Ratification
 
-**RESOLVED**, that `AUTHORIZED_OFFICER` (and any other duly elected officer acting singly or jointly) is authorized and directed to execute and deliver the Loan Documents and the Warrant, pay agreed fees and expenses, open any required deposit account subject to a deposit account control agreement (DACA), and take all further actions necessary to carry out these resolutions.
+**RESOLVED**, that {{AUTHORIZED_OFFICER}} (and any other duly elected officer acting singly or jointly) is authorized and directed to execute and deliver the Loan Documents and the Warrant, pay agreed fees and expenses, open any required deposit account subject to a deposit account control agreement (DACA), and take all further actions necessary to carry out these resolutions.
 
 **RESOLVED FURTHER**, that any actions previously taken by any officer or director in connection with the foregoing prior to the date of this consent are hereby ratified, confirmed, and approved.
 
@@ -80,6 +82,10 @@ Pursuant to the governing corporate statute (`8 Del. C. 141(f)` for a Delaware c
 | | | |
 | | | |
 | | | |
+
+Legallas template raise/venture-debt/board-consent-debt-warrant version 1. Law checked 2026-12-29. Not reviewed by a lawyer. Have your own lawyer review. Delete this line before signing.
+
+<!-- TEMPLATE END -->
 
 ## Sources
 
