@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const OUT_FILE = join(ROOT, "packages", "catalog", "templates.generated.ts");
 const TEMPLATE_PART_TOKENS = 10_000;
-const EXPECTED_ACTIVE_TEMPLATES = 76;
+const EXPECTED_ACTIVE_TEMPLATES = 81;
 const EXPECTED_BUNDLED_PINS = 10;
 
 const BREAKS = [
@@ -319,7 +319,7 @@ export function generateCatalogSource(rootDir = ROOT) {
     "  readonly pinnedFiles: readonly BundledFormPinSummary[];",
     "}",
     "",
-    "/** All 76 active CC0 startup legal templates (excludes held-back/, README.md, and bundled-forms.md). */",
+    "/** All 81 active CC0 startup legal templates (excludes held-back/, README.md, and bundled-forms.md). */",
     "export const TEMPLATES: readonly CatalogTemplateEntry[] = Object.freeze([",
   ];
 

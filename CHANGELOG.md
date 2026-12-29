@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Five original `CC0-1.0` venture debt, equipment financing, and credit facility templates under `templates/raise/venture-debt/` (`term-sheet-comparison`, `board-consent-debt-warrant`, `warrant-coverage-dilution-guide`, `subordination-negative-pledge-checklist`, `debt-covenant-reporting-calendar`) and five matching baseline checklist rows (`118 -> 123`), with regenerated `./catalog` (`76 -> 81` active, `78 -> 83` total docs) (`SLT-13`).
+
 ## [0.2.0] - 2026-12-29
 
 ### Added

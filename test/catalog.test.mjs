@@ -28,8 +28,8 @@ test("templates.generated.ts matches generator output byte-for-byte", () => {
   assert.equal(current, expected, "packages/catalog/templates.generated.ts is stale; run npm run generate:catalog");
 });
 
-test("catalog holds exactly 76 active templates, excludes held-back/README/bundled-forms, and pins 10 forms separately", () => {
-  assert.equal(TEMPLATES.length, 76);
+test("catalog holds exactly 81 active templates, excludes held-back/README/bundled-forms, and pins 10 forms separately", () => {
+  assert.equal(TEMPLATES.length, 81);
   for (const entry of TEMPLATES) {
     assert.ok(!entry.filePath.includes("held-back"), `leaked held-back: ${entry.filePath}`);
     assert.ok(!entry.filePath.includes("equity-incentive-plan"), `leaked held-back doc: ${entry.filePath}`);
@@ -154,10 +154,10 @@ test("getTemplate and getTemplatePart paginate cleanly, attach verbatim notices,
 });
 
 test("searchTemplates filters and ranks deterministically", () => {
-  assert.equal(searchTemplates().length, 76);
+  assert.equal(searchTemplates().length, 81);
 
   const raises = searchTemplates({ path: "startup-raises" });
-  assert.equal(raises.length, 17);
+  assert.equal(raises.length, 22);
   assert.ok(raises.every((t) => t.path === "startup-raises"));
 
   const coLlc = searchTemplates({ entity: "colorado-llc", level: "colorado", kind: "template" });

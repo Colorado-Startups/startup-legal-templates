@@ -126,7 +126,7 @@ export const ENTITY_FACTOR_IDS: readonly string[] = Object.freeze(
   ENTITY_MATRIX.map((factor) => factor.id),
 );
 
-export const MAX_TEMPLATE_LIMIT = 76;
+export const MAX_TEMPLATE_LIMIT = 81;
 export const DEFAULT_TEMPLATE_LIMIT = 20;
 export const MIN_TEMPLATE_PART_TOKENS = 250;
 export const MAX_CHECKLIST_ITEMS_LIMIT = 50;
@@ -144,7 +144,7 @@ export const toolDefinitions = Object.freeze([
     name: "search_templates",
     title: "Search startup legal templates",
     description:
-      "Search and filter the 76 active CC0 startup legal template records by keyword, path, entity type, law level, or document kind. Excludes held-back files and READMEs.",
+      "Search and filter the 81 active CC0 startup legal template records by keyword, path, entity type, law level, or document kind. Excludes held-back files and READMEs.",
     annotations: {
       title: "Search Startup Legal Templates",
       ...READ_ONLY_ANNOTATIONS,
@@ -182,7 +182,7 @@ export const toolDefinitions = Object.freeze([
           minimum: 1,
           maximum: MAX_TEMPLATE_LIMIT,
           default: DEFAULT_TEMPLATE_LIMIT,
-          description: "Maximum number of template entries to return (1 to 76).",
+          description: "Maximum number of template entries to return (1 to 81).",
         },
       },
     },
@@ -223,9 +223,9 @@ export const toolDefinitions = Object.freeze([
   },
   {
     name: "evaluate_checklist",
-    title: "Evaluate the 118-item startup legal checklist",
+    title: "Evaluate the 123-item startup legal checklist",
     description:
-      "Evaluate the baseline 118-item startup legal checklist statelessly from caller-provided company facts, match records, and not-applicable item IDs. Returns summary counts and upcoming dates by default, with optional paginated item details.",
+      "Evaluate the baseline 123-item startup legal checklist statelessly from caller-provided company facts, match records, and not-applicable item IDs. Returns summary counts and upcoming dates by default, with optional paginated item details.",
     annotations: {
       title: "Evaluate Startup Legal Checklist",
       ...READ_ONLY_ANNOTATIONS,

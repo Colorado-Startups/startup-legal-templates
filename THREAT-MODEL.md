@@ -2,7 +2,7 @@
 
 ## Scope
 
-`@colorado-startups/startup-legal-templates` (`SLT-1`, `SLT-2`, `SLT-3`, `SLT-4a`, `SLT-4b`) provides verbatim non-lawyer and non-tax-adviser notices, dual-licensing files, third-party form license pinning (`bundled-forms.md`), template validation (`./templates`), a zero-FS template catalog and 10k-token chunker (`./catalog`), the 118-item baseline checklist (`./checklist`), the Colorado vs Delaware entity matrix (`./entity-matrix`), the pure IRC 83(b) / 7503 deadline calculator (`./section-83b`), and the pure read-only MCP core (`./mcp`, `mcp/core.ts`) with local stdio transport (`mcp/stdio-server.ts`), with zero runtime dependencies and zero `node:*` imports in portable modules.
+`@colorado-startups/startup-legal-templates` (`SLT-1`, `SLT-2`, `SLT-3`, `SLT-4a`, `SLT-4b`, `SLT-9`, `SLT-13`) provides verbatim non-lawyer and non-tax-adviser notices, dual-licensing files, third-party form license pinning (`bundled-forms.md`), template validation (`./templates`), a zero-FS template catalog and 10k-token chunker (`./catalog`), the 123-item baseline checklist (`./checklist`), the Colorado vs Delaware entity matrix (`./entity-matrix`), the pure IRC 83(b) / 7503 deadline calculator (`./section-83b`), and the pure read-only MCP core (`./mcp`, `mcp/core.ts`) with local stdio transport (`mcp/stdio-server.ts`), with zero runtime dependencies and zero `node:*` imports in portable modules.
 
 ## Trust Boundaries & Mitigations
 

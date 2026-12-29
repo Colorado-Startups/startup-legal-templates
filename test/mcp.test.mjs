@@ -224,15 +224,15 @@ test("all 5 tools declare strict read-only annotations and clean A9 metadata", (
 });
 
 test("search_templates filters cleanly, excludes held-back, and includes verbatim notices", () => {
-  const res = callTool("search_templates", { limit: 76 });
+  const res = callTool("search_templates", { limit: 81 });
   assert.equal(res.isError, undefined);
   assert.equal(res.resultType, "complete");
   assert.ok(res.content[0].text.startsWith(PRODUCT_NOTICES.shortLine));
   assert.equal(res.structuredContent.notice, PRODUCT_NOTICES.shortLine);
   assert.equal(res.structuredContent.templateListNotice, BASELINE.template_notice);
   assert.equal(res.structuredContent.licenceNotice, PRODUCT_NOTICES.templateLicenceLine);
-  assert.equal(res.structuredContent.totalMatched, 76);
-  assert.equal(res.structuredContent.returned, 76);
+  assert.equal(res.structuredContent.totalMatched, 81);
+  assert.equal(res.structuredContent.returned, 81);
   assert.equal(res.structuredContent.bundledFormsPinnedCount, 10);
   for (const entry of res.structuredContent.templates) {
     assert.ok(!entry.filePath.includes("held-back"), `leaked held-back: ${entry.filePath}`);
