@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to `@colorado-startups/startup-legal-templates` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.2.0] - 2026-12-29
+
+### Added
+
+- `CHANGELOG.md`, `CONTRIBUTING.md`, and `CODE_OF_CONDUCT.md`.
+- `test/pack.test.mjs` verifying `npm pack --dry-run --json` exports coverage, dual-license files, and forbidden-path exclusions (`npm run check:pack`).
+- Tag-triggered `.github/workflows/release.yml` with pinned action SHAs, gitleaks history scan, dry-run checks, OIDC Trusted Publishing (`id-token: write`, `--provenance`), and GitHub Release creation.
+- `publishConfig.access`, `homepage`, and `bugs` package metadata in `package.json`.
+
+## [0.1.0] - 2026-12-26
+
+### Added
+
+- Dual licensing (`Apache-2.0` code in root `LICENSE`, `CC0-1.0` original templates in `templates/LICENSE`) and verbatim non-lawyer and non-tax-adviser notices (`./notices`, `docs/legal/product-notices.md`) (`SLT-1`).
+- 78 YAML-front-matter template documents (76 active CC0 templates, 1 `held-back/`, 10 SHA-256 pinned third-party forms in `bundled-forms.md`), 118-item baseline startup legal checklist (`./checklist`, `docs/checklist/baseline.toml`), and Colorado vs Delaware entity matrix (`./entity-matrix`) (`SLT-2`).
+- Pure IRC Section 83(b) / 7503 30-day deadline calculator (`./section-83b`) (`SLT-3`).
+- Zero-FS template catalog, deterministic search, and 10,000-token chunker (`./catalog`) (`SLT-4a`).
+- Pure read-only JSON-RPC 2.0 MCP core (`./mcp`), stdio server (`npm run mcp:stdio`), and contract tests (`SLT-4b`).
