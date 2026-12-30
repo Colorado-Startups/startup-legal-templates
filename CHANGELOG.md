@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-30
+
+### Changed
+
+- Pinned active `docs/legal/product-notices.md` Brand citation to `Colorado-Startups/brand@v6.1.0` (Brand Decisions 147 and 151 to 154), `61797e5` (Brand Decisions 155 and 156), and docs head `f52e518` (`#27`, `f7f7216`).
+
 ## [0.2.2] - 2026-12-29
 
 ### Fixed
